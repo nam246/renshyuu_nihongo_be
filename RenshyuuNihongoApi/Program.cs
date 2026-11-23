@@ -1,9 +1,12 @@
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using RenshyuuNihongoApi.Data;
-using RenshyuuNihongoApi.Interfaces;
 using RenshyuuNihongoApi.Middlewares;
-using RenshyuuNihongoApi.Repositories;
-using RenshyuuNihongoApi.Services;
+using RenshyuuNihongoApi.Services.Auth;
+using RenshyuuNihongoApi.Services.User;
+using RenshyuuNihongoApi.Services.Vocabulary;
 using RenshyuuNihongoApi.Services.Grammar;
 using RenshyuuNihongoApi.Services.Lesson;
 using RenshyuuNihongoApi.Services.Kanji;
@@ -24,13 +27,35 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention());
 
 // Dependency Injection Registrations
-builder.Services.AddScoped<IUserRepository, UserRepository>();
+// builder.Services.AddScoped<IUserRepository, UserRepository>(); // Loại bỏ Repositories Pattern
+builder.Services.Configure<JWTSettings>(builder.Configuration.GetSection("Jwt"));
+builder.Services.AddScoped<IJWTService, JWTService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ILessonService, LessonService>();
 builder.Services.AddScoped<IVocabularyService, VocabularyService>();
 builder.Services.AddScoped<IGrammarService, GrammarService>();
 builder.Services.AddScoped<IKanjiService, KanjiService>();
 
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
+{
+    var signingKey = builder.Configuration.GetSection("JWT")["SigningKey"];
+    var issuer = builder.Configuration.GetSection("JWT")["Issuer"];
+    var audience = builder.Configuration.GetSection("JWT")["Audience"];
+    var sercurityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signingKey!));
+
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = issuer,
+        ValidAudience = audience,
+        IssuerSigningKey = sercurityKey,
+    };
+});
+
+builder.Services.AddAuthorization();
 
 builder.Services.AddCors(options =>
 {
@@ -60,7 +85,7 @@ var summaries = new[]
     "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
 };
 
-app.MapGet("/weatherforecast", () =>
+app.MapGet("/", () =>
     {
         var forecast = Enumerable.Range(1, 5).Select(index =>
                 new WeatherForecast
@@ -84,6 +109,10 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
+
+app.UseAuthorization();
 
 app.MapControllers();
 

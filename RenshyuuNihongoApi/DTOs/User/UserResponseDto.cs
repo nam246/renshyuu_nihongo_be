@@ -1,9 +1,14 @@
-namespace RenshyuuNihongoApi.DTOs;
+using RenshyuuNihongoApi.Enums;
+
+namespace RenshyuuNihongoApi.DTOs.User;
 
 public class UserResponseDto
 {
     public Guid Id { get; set; }
-    public string Email { get; set; } = string.Empty;
-    public string Username { get; set; } = string.Empty;
+    public string Name { get; set; } = null!;
+    public string Username { get; set; } = null!;
+    public string Email { get; set; } = null!;
+    public Role Role { get; set; }
     public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
 }

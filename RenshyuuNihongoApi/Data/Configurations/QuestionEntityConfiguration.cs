@@ -8,6 +8,13 @@ namespace RenshyuuNihongoApi.Data.Configurations;
 
 public class QuestionEntityConfiguration : IEntityTypeConfiguration<Question>
 {
+    // Timestamp cố định. KHÔNG dùng DateTime.UtcNow.
+    private static readonly DateTime SeedTimestamp =
+        new(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+
+    // ID của Question gốc, public để các config khác tham chiếu
+    public static readonly Guid QuestionWatashiId = new("f6a7b8c9-0000-0000-0000-000000000100");
+
     public void Configure(EntityTypeBuilder<Question> builder)
     {
         builder.HasKey(x => x.Id);
@@ -23,14 +30,14 @@ public class QuestionEntityConfiguration : IEntityTypeConfiguration<Question>
 
         builder.HasData(new
         {
-            Id = SeedData.QuestionId,
+            Id = QuestionWatashiId,
             Section = Section.Vocabulary,
             Text = "「私」の読み方は何ですか。",
             Answers = new List<string> { "わたし", "あなた", "たべる", "にち" },
             CorrectAnswer = "わたし",
-            MockTestId = (Guid?)SeedData.MockTestId,
-            CreatedAt = SeedData.Timestamp,
-            UpdatedAt = SeedData.Timestamp
+            MockTestId = (Guid?)MockTestEntityConfiguration.MockTestN5Id,
+            CreatedAt = SeedTimestamp,
+            UpdatedAt = SeedTimestamp
         });
     }
 }

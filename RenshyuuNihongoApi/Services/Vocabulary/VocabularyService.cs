@@ -2,10 +2,9 @@ using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 using RenshyuuNihongoApi.Data;
 using RenshyuuNihongoApi.DTOs;
-using RenshyuuNihongoApi.Interfaces;
 using RenshyuuNihongoApi.Models;
 
-namespace RenshyuuNihongoApi.Services;
+namespace RenshyuuNihongoApi.Services.Vocabulary;
 
 public class VocabularyService : IVocabularyService
 {
@@ -22,7 +21,7 @@ public class VocabularyService : IVocabularyService
     /*
      * Một số linter/style guide (StyleCop, thực hành EF Core phổ biến) khuyến nghị thứ tự: DbSet → AsNoTracking → Where → OrderBy → Select → Skip/Take → Materialize, để chuẩn hóa cách viết trong cả team.
      */
-    private static readonly Expression<Func<Vocabulary, VocabularyResponseDto>> MapToDto = v =>
+    private static readonly Expression<Func<RenshyuuNihongoApi.Models.Vocabulary, VocabularyResponseDto>> MapToDto = v =>
         new VocabularyResponseDto
         {
             Id = v.Id,
@@ -112,7 +111,7 @@ public class VocabularyService : IVocabularyService
 
     public async Task<VocabularyResponseDto> CreateAsync(VocabularyCreateDto dto, CancellationToken cancellationToken)
     {
-        var newVocabulary = new Vocabulary
+        var newVocabulary = new RenshyuuNihongoApi.Models.Vocabulary
         {
             Word = dto.Word,
             Kana = dto.Kana,

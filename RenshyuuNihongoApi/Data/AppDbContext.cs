@@ -20,6 +20,7 @@ public class AppDbContext : DbContext
     // public DbSet<Reading> Readings { get; set; }
     // public DbSet<Media> Medias { get; set; }
     public DbSet<Example> Examples { get; set; }
+    public DbSet<RefreshToken> RefreshTokens { get; set; }
  
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -1,9 +1,12 @@
+using RenshyuuNihongoApi.DTOs.Auth;
+using RenshyuuNihongoApi.DTOs.User;
+
 namespace RenshyuuNihongoApi.Services.Auth;
 
 public interface IAuthService
 {
-    Task RegisterAsync(string username, string password);
-    Task LoginAsync(string username, string password);
+    Task<UserResponseDto> RegisterAsync(RegisterRequestDto registerRequestDto, CancellationToken ct);
+    Task<JWTLoginResponseDto?> JWTLoginAsync(JWTLoginRequestDto jwtLoginRequestDto, CancellationToken ct);
     Task LogoutAsync();
 
     Task RecoverPasswordAsync()
@@ -15,7 +18,6 @@ public interface IAuthService
     {
         return Task.CompletedTask;
     }
-    Task DeleteAsync(string username);
 
     Task TwoFactorAuthAsync(string username, string oldPassword, string newPassword)
     {

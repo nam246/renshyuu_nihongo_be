@@ -19,10 +19,10 @@ public class LessonController : ControllerBase
     }
     // GET
     [HttpGet]
-    public async Task<IActionResult> FindAll([FromQuery] QueryParams queryParams ,CancellationToken cancellationToken)
+    public async Task<IActionResult> FindAll([FromQuery] LessonQueryParams lessonQueryParams ,CancellationToken cancellationToken)
     {
         _logger.LogInformation("Access FindAll from Lesson Controller");
-        return Ok(await _service.FindAllAsync(queryParams, cancellationToken));
+        return Ok(await _service.FindAllAsync(lessonQueryParams, cancellationToken));
     }
     
     [HttpGet("{id:guid}")]

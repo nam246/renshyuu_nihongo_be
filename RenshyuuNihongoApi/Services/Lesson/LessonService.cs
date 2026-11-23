@@ -16,7 +16,7 @@ public class LessonService : ILessonService
         _context = context;
     }
 
-    public async Task<PagedResultDto<LessonResponseDto>> FindAllAsync(QueryParams queryParams,
+    public async Task<PagedResultDto<LessonResponseDto>> FindAllAsync(LessonQueryParams lessonQueryParams,
         CancellationToken cancellationToken)
     {
         var lessons = await _context.Lessons
@@ -24,9 +24,13 @@ public class LessonService : ILessonService
             .Include(x => x.Kanjis)
             .Include(x => x.Grammars)
             .Include(x => x.Vocabularies)
+            .Where(x => x.Level == lessonQueryParams.Level.Value)
             .Select(x => new LessonResponseDto
             {
                 Id = x.Id,
+                LessonNumber = x.LessonNumber,
+                Level = x.Level,
+                Source = x.Source,
                 Vocabularies = x.Vocabularies,
                 Kanjis = x.Kanjis,
                 Grammars = x.Grammars,

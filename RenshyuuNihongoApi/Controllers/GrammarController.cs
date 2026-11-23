@@ -11,7 +11,7 @@ public class GrammarController : ControllerBase
     private readonly ILogger<GrammarController> _logger;
     private readonly IGrammarService _service;
 
-    public GrammarController(ILogger<GrammarController> logger, GrammarService service)
+    public GrammarController(ILogger<GrammarController> logger, IGrammarService service)
     {
         _logger = logger;
         _service = service;
@@ -29,18 +29,13 @@ public class GrammarController : ControllerBase
         return Ok(await _service.FindByIdAsync(id, cancellationToken));
     }
 
-    [HttpPut("{id}")]
+    [HttpPut("{id:guid}")]
     public async Task<IActionResult> Update(
         Guid id, 
         GrammarUpdateDto dto, 
         CancellationToken cancellationToken)
     {
-        var result = await _service.UpdateAsync(id, dto, cancellationToken);
-    
-        if (result is null)
-            return NotFound();
-
-        return Ok(result);
+        return Ok(await _service.UpdateAsync(id, dto, cancellationToken));
     }
 
     [HttpDelete("{id:guid}")]

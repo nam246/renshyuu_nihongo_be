@@ -1,35 +1,43 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using RenshyuuNihongoApi.Enums;
 using RenshyuuNihongoApi.Models;
 
 namespace RenshyuuNihongoApi.Data.Configurations;
 
 public class UserEntityConfiguration : IEntityTypeConfiguration<User>
 {
+    private static readonly DateTime SeedTimestamp =
+        new(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+
+    public static readonly Guid DemoUserId = new("a7b8c9d0-0000-0000-0000-000000000100");
+
+    // Mật khẩu gốc của user demo (chỉ dùng để login khi dev)
+    public const string DemoPlainPassword = "Demo@123";
+
+    // Hash của DemoPlainPassword, dán cứng để seed ổn định, không gọi HashPassword ở đây
+    private const string DemoPasswordHash =
+        "$2a$11$WCHb.33AJW2F/tNoR0Hcg.1kpYJVRuR1Gp8rXhhGBw9nOvk38Uqs6";
+
     public void Configure(EntityTypeBuilder<User> builder)
     {
-        //builder.ToTable("user");
         builder.HasKey(x => x.Id);
-
-       // builder.Property(x => x.Id).HasColumnName("id").HasDefaultValueSql("gen_random_uuid()");
-        //builder.Property(x => x.Email).HasColumnName("email").IsRequired();
-        //builder.Property(x => x.Name).HasColumnName("name");
-        //builder.Property(x => x.Username).HasColumnName("username").IsRequired();
-       // builder.Property(x => x.Password).HasColumnName("password").IsRequired();
-        //builder.Property(x => x.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("CURRENT_TIMESTAMP");
-       // builder.Property(x => x.UpdatedAt).HasColumnName("updated_at").HasDefaultValueSql("CURRENT_TIMESTAMP").ValueGeneratedOnAddOrUpdate();
-
         builder.HasIndex(x => x.Email).IsUnique();
+
+        builder.Property(x => x.Role)
+            .HasConversion<string>()
+            .HasMaxLength(32);
 
         builder.HasData(new User
         {
-            Id = SeedData.UserId,
+            Id = DemoUserId,
             Email = "demo@renshyuu.local",
             Name = "Demo User",
+            Role = Role.Administrator,
             Username = "demo",
-            Password = "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
-            CreatedAt = SeedData.Timestamp,
-            UpdatedAt = SeedData.Timestamp
+            Password = DemoPasswordHash,
+            CreatedAt = SeedTimestamp,
+            UpdatedAt = SeedTimestamp
         });
     }
 }

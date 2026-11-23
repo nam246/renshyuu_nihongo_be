@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using RenshyuuNihongoApi.DTOs;
-using RenshyuuNihongoApi.Interfaces;
+using RenshyuuNihongoApi.Services.Vocabulary;
 
 namespace RenshyuuNihongoApi.Controllers;
 

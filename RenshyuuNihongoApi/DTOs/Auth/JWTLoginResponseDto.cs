@@ -1,0 +1,9 @@
+using RenshyuuNihongoApi.DTOs.User;
+
+namespace RenshyuuNihongoApi.DTOs.Auth;
+
+public class JWTLoginResponseDto
+{
+    public string AccessToken  { get; set; }
+    public UserResponseDto User { get; set; }
+}

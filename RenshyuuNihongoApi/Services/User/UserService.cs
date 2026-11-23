@@ -1,43 +1,59 @@
 using BCrypt.Net;
-using RenshyuuNihongoApi.DTOs;
-using RenshyuuNihongoApi.Interfaces;
-using RenshyuuNihongoApi.Models;
+using Microsoft.EntityFrameworkCore;
+using RenshyuuNihongoApi.Data;
+using RenshyuuNihongoApi.DTOs.User;
+using RenshyuuNihongoApi.Services.Vocabulary;
 
-namespace RenshyuuNihongoApi.Services;
+namespace RenshyuuNihongoApi.Services.User;
 
 public class UserService : IUserService
 {
-    private readonly IUserRepository _repo;
-
-    public UserService(IUserRepository repo) => _repo = repo;
-
-    public async Task<UserResponseDto> CreateUserAsync(UserCreateDto dto)
+    private readonly AppDbContext _context;
+    private readonly ILogger<VocabularyService> _logger;
+    public UserService(AppDbContext context, ILogger<VocabularyService> logger)
     {
-        // Business rule 1: check email đã tồn tại chưa
-        var existing = await _repo.GetByEmail(dto.Email);
-        if (existing != null)
-            throw new InvalidOperationException("Email đã được sử dụng");
+        _context = context;
+        _logger = logger;
+    }
 
-        // Business rule 2: hash password trước khi lưu
-        var hashedPassword = BCrypt.Net.BCrypt.HashPassword(dto.Password);
+    public Task<RenshyuuNihongoApi.Models.User?> GetByUsernameAsync(string username, CancellationToken ct) =>
+        _context.Users
+            .AsNoTracking()
+            .FirstOrDefaultAsync(u => u.Username == username, ct);
 
-        var user = new User
+    public async Task<UserResponseDto> CreateAsync(UserCreateDto dto, CancellationToken ct)
+    {
+        var email = dto.Email.Trim().ToLowerInvariant();
+
+        if (await _context.Users.AnyAsync(u => u.Email == email || u.Username == dto.Username, ct))
+            throw new Exception("Email or username already exists");
+
+        var user = new RenshyuuNihongoApi.Models.User
         {
-            Email = dto.Email,
+            Email = email,
+            Name = dto.Name,
             Username = dto.Username,
-            Password = hashedPassword
+            Password = BCrypt.Net.BCrypt.HashPassword(dto.Password)
         };
 
-        await _repo.AddAsync(user);
-        await _repo.SaveChangesAsync();
+        await _context.Users.AddAsync(user, ct);
+        await _context.SaveChangesAsync(ct);
 
-        // Map Entity -> Response DTO (không trả PasswordHash)
         return new UserResponseDto
         {
             Id = user.Id,
             Email = user.Email,
             Username = user.Username,
+            Name = user.Name!,
             CreatedAt = user.CreatedAt
         };
+    }
+
+    public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken)
+    {
+        var rowsAffected = await _context.Vocabularies
+            .Where(v => v.Id == id)
+            .ExecuteDeleteAsync(cancellationToken);
+        return rowsAffected > 0;
     }
 }
