@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using RenshyuuNihongoApi.Models;
 using RenshyuuNihongoApi.Enums;
+
 namespace RenshyuuNihongoApi.Data.Configurations;
 
 public class VocabularyEntityConfiguration : IEntityTypeConfiguration<Vocabulary>
@@ -24,43 +25,16 @@ public class VocabularyEntityConfiguration : IEntityTypeConfiguration<Vocabulary
 
         entity.HasKey(v => v.Id);
 
-        entity.Property(v => v.Id)
-            .HasDefaultValueSql("gen_random_uuid()")
-            .IsRequired();
-
-        entity.Property(v => v.Word)
-            .HasMaxLength(255)
-            .IsRequired();
-
-        entity.Property(v => v.Kana)
-            .HasMaxLength(255)
-            .IsRequired();
-
-        entity.Property(v => v.Romaji)
-            .HasMaxLength(255)
-            .IsRequired();
-
-        entity.Property(v => v.Meaning)
-            .IsRequired();
-
-        entity.Property(v => v.WordType)
-            .HasConversion<string>()
-            .IsRequired();
-
-        entity.Property(v => v.Level)
-            .HasConversion<string>()
-            .IsRequired();
-
+        entity.Property(v => v.Id).HasDefaultValueSql("gen_random_uuid()").IsRequired();
+        entity.Property(v => v.Word).HasMaxLength(255).IsRequired();
+        entity.Property(v => v.Kana).HasMaxLength(255).IsRequired();
+        entity.Property(v => v.Romaji).HasMaxLength(255).IsRequired();
+        entity.Property(v => v.Meaning).HasMaxLength(255).IsRequired();
+        entity.Property(v => v.WordType).HasConversion<string>().HasDefaultValue(WordType.OTHER).HasSentinel(WordType.OTHER);
+        entity.Property(v => v.Level).HasConversion<string>().HasDefaultValue(Level.N5).HasSentinel(Level.N5);
         entity.Property(v => v.LessonId);
-
-        entity.Property(v => v.CreatedAt)
-            .HasDefaultValueSql("CURRENT_TIMESTAMP")
-            .IsRequired();
-
-        entity.Property(v => v.UpdatedAt)
-            .HasDefaultValueSql("CURRENT_TIMESTAMP")
-            .ValueGeneratedOnAddOrUpdate()
-            .IsRequired();
+        entity.Property(v => v.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP").IsRequired();
+        entity.Property(v => v.UpdatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP").IsRequired();
 
         entity.HasIndex(v => v.LessonId)
             .HasDatabaseName("IX_vocabulary_lesson_id");
@@ -81,6 +55,15 @@ public class VocabularyEntityConfiguration : IEntityTypeConfiguration<Vocabulary
         // Seed data
         entity.HasData(GetSeedData());
     }
+    
+    public static Guid VocabularyIdBySeedNumber(int n) => n switch
+    {
+        101 => WatashiId,
+        102 => AnataId,
+        103 => TaberuId,
+        >= 1 and <= 43 => SeedId(n),
+        _ => throw new ArgumentOutOfRangeException(nameof(n))
+    };
 
     private static Guid SeedId(int n) =>
         new($"c3d4e5f6-0000-0000-0000-{n:D12}");

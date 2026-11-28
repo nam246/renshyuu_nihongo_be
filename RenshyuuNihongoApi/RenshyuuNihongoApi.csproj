@@ -25,4 +25,35 @@
       <Folder Include="Services\Common\" />
     </ItemGroup>
 
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="Data\Seed\n1\lesson-91\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n1\lesson-92\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n2\lesson-71\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n2\lesson-72\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n2\lesson-73\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n3\lesson-51\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n3\lesson-52\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n3\lesson-53\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n3\lesson-54\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n4\lesson-26\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n4\lesson-27\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n4\lesson-28\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n4\lesson-29\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n4\lesson-30\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-01\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-02\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-03\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-04\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-05\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-06\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-13\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-14\vocabulary.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-01.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-02.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-05.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-06.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-13.json" />
+      <_ContentIncludedByDefault Remove="Data\Seed\n5\lesson-14.json" />
+    </ItemGroup>
+
 </Project>

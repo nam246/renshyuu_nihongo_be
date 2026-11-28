@@ -10,10 +10,10 @@ public class Grammar : BaseModel
     public string Structure { get; set; } = null!;
     public string Meaning { get; set; } = null!;
     public string? Explanation { get; set; }
-    public List<string>? Notes { get; set; }
     public Level Level { get; set; }
     public Guid LessonId { get; set; }
     public Lesson Lesson { get; set; } = null!;
 
+    public ICollection<Note> Notes { get; set; } = new List<Note>();
     public ICollection<Example> Examples { get; set; } = new List<Example>();
 }

@@ -24,20 +24,23 @@ public class LessonService : ILessonService
             .Include(x => x.Kanjis)
             .Include(x => x.Grammars)
             .Include(x => x.Vocabularies)
-            .Where(x => x.Level == lessonQueryParams.Level.Value)
+            .Where(x => lessonQueryParams.Level == null || x.Level == lessonQueryParams.Level)
+            .Where(x => lessonQueryParams.Source == null || x.Source == lessonQueryParams.Source)
             .Select(x => new LessonResponseDto
             {
                 Id = x.Id,
                 LessonNumber = x.LessonNumber,
+                Title = x.Title,
                 Level = x.Level,
                 Source = x.Source,
                 Vocabularies = x.Vocabularies,
                 Kanjis = x.Kanjis,
                 Grammars = x.Grammars,
             })
+            .OrderBy(x => x.LessonNumber)
             .ToListAsync(cancellationToken);
 
-        var totalCount =  await _context.Lessons.CountAsync(cancellationToken);
+        var totalCount = await _context.Lessons.CountAsync(cancellationToken);
 
         return new PagedResultDto<LessonResponseDto>
         {
@@ -46,24 +49,88 @@ public class LessonService : ILessonService
         };
     }
 
-    public Task<LessonResponseDto> FindByIdAsync(Guid id, CancellationToken cancellationToken)
+    public async Task<LessonResponseDto> FindByIdAsync(Guid id, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        var lesson = await _context.Lessons
+            .AsNoTracking()
+            .Where(v => v.Id == id)
+            .Select(v => new LessonResponseDto
+            {
+                Id = v.Id,
+                LessonNumber = v.LessonNumber,
+                Title = v.Title,
+                Level = v.Level,
+                Source = v.Source,
+                Vocabularies = v.Vocabularies,
+                Kanjis = v.Kanjis,
+                Grammars = v.Grammars,
+            })
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (lesson == null)
+        {
+            _logger.LogWarning("Vocabulary with Id {Id} not found", id);
+            throw new KeyNotFoundException($"Vocabulary with Id {id} not found");
+        }
+
+        return lesson;
     }
 
-    public Task<LessonCreateDto> CreateAsync(LessonCreateDto lessonCreateDto, CancellationToken cancellationToken)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<LessonUpdateDto> UpdateAsync(LessonUpdateDto lessonUpdateDto, Guid id,
+    public async Task<LessonResponseDto> CreateAsync(LessonCreateDto lessonCreateDto,
         CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        var newLesson = new RenshyuuNihongoApi.Models.Lesson
+        {
+            LessonNumber = lessonCreateDto.LessonNumber,
+            Level = lessonCreateDto.Level,
+            Source = lessonCreateDto.Source,
+        };
+
+        await _context.Lessons.AddAsync(newLesson, cancellationToken);
+        await _context.SaveChangesAsync(cancellationToken);
+
+        return new LessonResponseDto
+        {
+            LessonNumber = newLesson.LessonNumber,
+        };
     }
 
-    public Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken)
+    public async Task<LessonUpdateDto> UpdateAsync(LessonUpdateDto lessonUpdateDto, Guid id,
+        CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        var lesson = await _context.Lessons
+            .AsNoTracking()
+            .Where(v => v.Id == id)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (lesson == null)
+        {
+            throw new KeyNotFoundException($"Vocabulary with Id {id} not found");
+        }
+        var newTitle = lessonUpdateDto.Title;
+        var newLevel = lessonUpdateDto.Level;
+        var newSource = lessonUpdateDto.Source;
+
+        return new LessonUpdateDto
+        {
+            Title = newTitle,
+            Level = newLevel,
+            Source = newSource,
+        };
+    }
+
+    public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken)
+    {
+        var lesson = await _context.Lessons
+            .AsNoTracking()
+            .Where(v => v.Id == id)
+            .FirstOrDefaultAsync(cancellationToken);
+        if (lesson == null)
+        {
+            throw new KeyNotFoundException($"Vocabulary with Id {id} not found");
+        }
+        
+        await _context.Lessons.AsNoTracking().ExecuteDeleteAsync(cancellationToken);
+        return true;
     }
 }

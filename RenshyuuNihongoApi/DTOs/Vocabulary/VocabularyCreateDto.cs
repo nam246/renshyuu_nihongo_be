@@ -1,4 +1,5 @@
 using RenshyuuNihongoApi.Enums;
+using RenshyuuNihongoApi.Models;
 
 namespace RenshyuuNihongoApi.DTOs;
 
@@ -11,4 +12,6 @@ public class VocabularyCreateDto
     public WordType WordType { get; set; }
     public Level Level { get; set; }
     public Guid? LessonId { get; set; }
+    public ICollection<Example> Examples { get; set; } = new List<Example>();
+    public ICollection<Note> Notes { get; set; } = new List<Note>();
 }

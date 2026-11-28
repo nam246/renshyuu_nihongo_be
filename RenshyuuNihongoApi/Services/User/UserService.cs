@@ -30,8 +30,8 @@ public class UserService : IUserService
 
         var user = new RenshyuuNihongoApi.Models.User
         {
+            CurrentLevel =  dto.CurrentLevel,
             Email = email,
-            Name = dto.Name,
             Username = dto.Username,
             Password = BCrypt.Net.BCrypt.HashPassword(dto.Password)
         };
@@ -43,8 +43,8 @@ public class UserService : IUserService
         {
             Id = user.Id,
             Email = user.Email,
+            CurrentLevel =  user.CurrentLevel,
             Username = user.Username,
-            Name = user.Name!,
             CreatedAt = user.CreatedAt
         };
     }

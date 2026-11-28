@@ -18,19 +18,13 @@ public class LessonEntityConfiguration : IEntityTypeConfiguration<Lesson>
     {
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
-            .HasDefaultValueSql("gen_random_uuid()");
-        builder.Property(x => x.LessonNumber)
-            .IsRequired();
-        builder.Property(x => x.Source);
-        builder.Property(x => x.Level)
-            .HasConversion<string>()
-            .IsRequired();
-        builder.Property(x => x.CreatedAt)
-            .HasDefaultValueSql("CURRENT_TIMESTAMP");
-        builder.Property(x => x.UpdatedAt)
-            .HasDefaultValueSql("CURRENT_TIMESTAMP")
-            .ValueGeneratedOnAddOrUpdate();
+        builder.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
+        builder.Property(x => x.LessonNumber).IsRequired();
+        builder.Property(x => x.Title).HasMaxLength(255).HasDefaultValue("");
+        builder.Property(x => x.Source).HasDefaultValue(Source.OTHER).HasConversion<string>().HasSentinel(Source.OTHER);
+        builder.Property(x => x.Level).HasDefaultValue(Level.N5).HasConversion<string>().HasSentinel(Level.N5);
+        builder.Property(x => x.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
+        builder.Property(x => x.UpdatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
 
         builder.HasIndex(x => x.LessonNumber).IsUnique();
         builder.HasIndex(x => x.Level);
@@ -88,18 +82,19 @@ public class LessonEntityConfiguration : IEntityTypeConfiguration<Lesson>
         _ => throw new ArgumentOutOfRangeException(nameof(lessonNumber), $"Chưa seed Lesson số {lessonNumber}")
     };
 
-    private static Lesson Create(Guid id, int lessonNumber, string source, Level level) => new()
+    private static Lesson Create(Guid id, int lessonNumber, string title, Source source, Level level) => new()
     {
         Id = id,
         LessonNumber = lessonNumber,
+        Title = title,
         Source = source,
         Level = level,
         CreatedAt = SeedTimestamp,
         UpdatedAt = SeedTimestamp
     };
 
-    private static Lesson Create(int seq, int lessonNumber, string source, Level level) =>
-        Create(SeedId(seq), lessonNumber, source, level);
+    private static Lesson Create(int seq, int lessonNumber, string title, Source source, Level level) =>
+        Create(SeedId(seq), lessonNumber, title, source, level);
 
     private static Lesson[] GetSeedData()
     {
@@ -110,41 +105,37 @@ public class LessonEntityConfiguration : IEntityTypeConfiguration<Lesson>
 
         return
         [
-            // Record gốc (N5 - bài 1)
-            Create(Lesson1Id, 1, minna, Level.N5),
+            // N5 - Minna no Nihongo
+            Create(Lesson1Id, 1, $"{minna} - Bài 1", Source.MINNA_NO_NIHONGO_N5, Level.N5),
+            Create(1, 2, $"{minna} - Bài 2", Source.MINNA_NO_NIHONGO_N5, Level.N5),
+            Create(2, 3, $"{minna} - Bài 3", Source.MINNA_NO_NIHONGO_N5, Level.N5),
+            Create(3, 4, $"{minna} - Bài 4", Source.MINNA_NO_NIHONGO_N5, Level.N5),
+            Create(4, 5, $"{minna} - Bài 5", Source.MINNA_NO_NIHONGO_N5, Level.N5),
+            Create(5, 6, $"{minna} - Bài 6", Source.MINNA_NO_NIHONGO_N5, Level.N5),
+            Create(20, 13, $"{minna} - Bài 13", Source.MINNA_NO_NIHONGO_N5, Level.N5),
+            Create(21, 14, $"{minna} - Bài 14", Source.MINNA_NO_NIHONGO_N5, Level.N5),
 
-            // N5 - Minna no Nihongo bài 2-6
-            Create(1, 2, minna, Level.N5),
-            Create(2, 3, minna, Level.N5),
-            Create(3, 4, minna, Level.N5),
-            Create(4, 5, minna, Level.N5),
-            Create(5, 6, minna, Level.N5),
+            // N4 - Minna no Nihongo
+            Create(6, 26, $"{minna} - Bài 26", Source.MINNA_NO_NIHONGO_N4, Level.N4),
+            Create(7, 27, $"{minna} - Bài 27", Source.MINNA_NO_NIHONGO_N4, Level.N4),
+            Create(8, 28, $"{minna} - Bài 28", Source.MINNA_NO_NIHONGO_N4, Level.N4),
+            Create(9, 29, $"{minna} - Bài 29", Source.MINNA_NO_NIHONGO_N4, Level.N4),
+            Create(10, 30, $"{minna} - Bài 30", Source.MINNA_NO_NIHONGO_N4, Level.N4),
 
-            // N5 - Minna no Nihongo bài 13-14 (BỔ SUNG, file cũ thiếu)
-            Create(20, 13, minna, Level.N5),
-            Create(21, 14, minna, Level.N5),
+            // N3 - Try!
+            Create(11, 51, $"{tryN3} - Bài 1", Source.TRY, Level.N3),
+            Create(12, 52, $"{tryN3} - Bài 2", Source.TRY, Level.N3),
+            Create(13, 53, $"{tryN3} - Bài 3", Source.TRY, Level.N3),
+            Create(14, 54, $"{tryN3} - Bài 4", Source.TRY, Level.N3),
 
-            // N4 - Minna no Nihongo bài 26-30
-            Create(6, 26, minna, Level.N4),
-            Create(7, 27, minna, Level.N4),
-            Create(8, 28, minna, Level.N4),
-            Create(9, 29, minna, Level.N4),
-            Create(10, 30, minna, Level.N4),
+            // N2 - Shin Kanzen Master
+            Create(15, 71, $"{shinN2} - Bài 1", Source.SOUMATOME, Level.N2),
+            Create(16, 72, $"{shinN2} - Bài 2", Source.SOUMATOME, Level.N2),
+            Create(17, 73, $"{shinN2} - Bài 3", Source.SOUMATOME, Level.N2),
 
-            // N3
-            Create(11, 51, tryN3, Level.N3),
-            Create(12, 52, tryN3, Level.N3),
-            Create(13, 53, tryN3, Level.N3),
-            Create(14, 54, tryN3, Level.N3),
-
-            // N2
-            Create(15, 71, shinN2, Level.N2),
-            Create(16, 72, shinN2, Level.N2),
-            Create(17, 73, shinN2, Level.N2),
-
-            // N1
-            Create(18, 91, shinN1, Level.N1),
-            Create(19, 92, shinN1, Level.N1),
+            // N1 - Shin Kanzen Master
+            Create(18, 91, $"{shinN1} - Bài 1", Source.SOUMATOME, Level.N1),
+            Create(19, 92, $"{shinN1} - Bài 2", Source.SOUMATOME, Level.N1),
         ];
     }
 }

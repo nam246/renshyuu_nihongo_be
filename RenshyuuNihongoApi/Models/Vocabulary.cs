@@ -11,7 +11,7 @@ public class Vocabulary : BaseModel
     public string Romaji { get; set; } = string.Empty;
     public string Meaning { get; set; } = string.Empty;
     public WordType WordType { get; set; }
-    public Level Level { get; set; }
+    public Level Level { get; set; } = Level.N5;
 
     // Foreign Key
     public Guid? LessonId { get; set; }
@@ -19,7 +19,6 @@ public class Vocabulary : BaseModel
     // Navigation Properties
     public Lesson? Lesson { get; set; }
     public ICollection<Example> Examples { get; set; } = new List<Example>();
-    // public ICollection<Media> Medias { get; set; } = new List<Media>();
-    // public ICollection<VocabularyKanji> VocabularyKanjis { get; set; } = new List<VocabularyKanji>
+    public ICollection<Note> Notes { get; set; } = new List<Note>();
     public ICollection<Kanji> Kanjis { get; set; } = new List<Kanji>();
 }

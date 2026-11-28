@@ -20,20 +20,11 @@ public class AppDbContext : DbContext
     // public DbSet<Reading> Readings { get; set; }
     // public DbSet<Media> Medias { get; set; }
     public DbSet<Example> Examples { get; set; }
+    public DbSet<Note> Notes { get; set; }
     public DbSet<RefreshToken> RefreshTokens { get; set; }
  
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        //modelBuilder.ApplyConfiguration(new UserEntityConfiguration());
-        //modelBuilder.ApplyConfiguration(new LessonEntityConfiguration());
-        //modelBuilder.ApplyConfiguration(new VocabularyEntityConfiguration());
-        // modelBuilder.ApplyConfiguration(new GrammarEntityConfiguration());
-        // modelBuilder.ApplyConfiguration(new KanjiEntityConfiguration());
-        // modelBuilder.ApplyConfiguration(new VocabularyKanjiEntityConfiguration());
-        // modelBuilder.ApplyConfiguration(new ListeningEntityConfiguration());
-        // modelBuilder.ApplyConfiguration(new ReadingEntityConfiguration());
-        // modelBuilder.ApplyConfiguration(new MediaEntityConfiguration());
-        // modelBuilder.ApplyConfiguration(new ExampleEntityConfiguration());
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
  
         base.OnModelCreating(modelBuilder);

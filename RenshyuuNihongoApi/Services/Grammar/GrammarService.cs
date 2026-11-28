@@ -28,7 +28,6 @@ public class GrammarService : IGrammarService
                 Structure = g.Structure,
                 Meaning = g.Meaning,
                 Explanation = g.Explanation.Trim(),
-                Notes = g.Notes,
                 Level = g.Level,
                 LessonId = g.LessonId,
                 CreatedAt = DateTime.UtcNow,
@@ -53,7 +52,6 @@ public class GrammarService : IGrammarService
                 Structure = dto.Structure.Trim(),
                 Meaning = dto.Meaning.Trim(),
                 Explanation = dto.Explanation?.Trim(),
-                Notes = string.IsNullOrWhiteSpace(dto.Notes) ? null : new List<string> { dto.Notes },
                 Level = dto.Level,
                 LessonId = dto.LessonId,
                 CreatedAt = DateTime.UtcNow,
@@ -91,6 +89,8 @@ public class GrammarService : IGrammarService
     {
         var grammars = await _context.Grammars
             .AsNoTracking()
+            .Include(g => g.Examples)
+            .Include(g => g.Notes)
             .Select(g => new GrammarResponseDto
             {
                 Id = g.Id,
@@ -123,7 +123,6 @@ public class GrammarService : IGrammarService
         grammar.Structure = dto.Structure?.Trim() ?? grammar.Structure;
         grammar.Meaning = dto.Meaning?.Trim() ?? grammar.Meaning;
         grammar.Explanation = dto.Explanation?.Trim();
-        grammar.Notes = dto.Notes?.Cast<string>().ToList();
         grammar.Level = dto.Level;
         grammar.UpdatedAt = DateTime.UtcNow;
 

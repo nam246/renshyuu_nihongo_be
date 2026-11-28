@@ -95,6 +95,7 @@ public class AuthService : IAuthService
             User = new UserResponseDto
             {
                 Id = user.Id,
+                CurrentLevel = user.CurrentLevel,
                 Username = user.Username,
                 Email = user.Email,
                 Role = user.Role,

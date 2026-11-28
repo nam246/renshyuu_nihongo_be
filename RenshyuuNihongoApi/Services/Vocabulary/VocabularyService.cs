@@ -88,6 +88,8 @@ public class VocabularyService : IVocabularyService
             .ThenBy(v => v.Id)
             .Skip((queryParams.PageNumber - 1) * queryParams.PageSize)
             .Take(queryParams.PageSize)
+            .Include(v => v.Examples)
+            .Include(v => v.Notes)
             .Select(v => new VocabularyResponseDto
             {
                 Id = v.Id,
@@ -97,6 +99,16 @@ public class VocabularyService : IVocabularyService
                 Meaning = v.Meaning,
                 WordType = v.WordType,
                 Level = v.Level,
+                Examples = v.Examples.Select(e => new ExampleResponseDto
+                {
+                    Title = e.Title,
+                    Description = e.Description
+                }).ToList(),
+                Notes = v.Notes.Select(n => new NoteResponseDto
+                {
+                    Title = n.Title,
+                    Description = n.Description
+                }).ToList(),
                 LessonId = v.LessonId,
                 CreatedAt = v.CreatedAt,
                 UpdatedAt = v.UpdatedAt

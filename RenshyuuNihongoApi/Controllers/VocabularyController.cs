@@ -35,12 +35,8 @@ public class VocabularyController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] VocabularyCreateDto dto, CancellationToken cancellationToken)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         try
         {
-            var result = await _service.CreateAsync(dto, cancellationToken);
             return Ok(await _service.CreateAsync(dto, cancellationToken));
         }
         catch (InvalidOperationException ex)

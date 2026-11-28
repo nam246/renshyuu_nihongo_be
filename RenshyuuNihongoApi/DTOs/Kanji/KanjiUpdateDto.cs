@@ -1,6 +1,6 @@
 namespace RenshyuuNihongoApi.DTOs;
 
-public class KanjiUpdateDto
+public class KanjiUpdateDto : KanjiCreateDto
 {
     
 }

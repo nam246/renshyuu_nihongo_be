@@ -55,27 +55,29 @@ namespace RenshyuuNihongoApi.Data.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
                         .HasColumnName("description");
 
-                    b.Property<Guid>("GrammarId")
+                    b.Property<Guid?>("GrammarId")
                         .HasColumnType("uuid")
                         .HasColumnName("grammar_id");
 
-                    b.Property<Guid>("KanjiId")
+                    b.Property<Guid?>("KanjiId")
                         .HasColumnType("uuid")
                         .HasColumnName("kanji_id");
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
                         .HasColumnName("title");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
-                    b.Property<Guid>("VocabularyId")
+                    b.Property<Guid?>("VocabularyId")
                         .HasColumnType("uuid")
                         .HasColumnName("vocabulary_id");
 
@@ -92,6 +94,278 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         .HasDatabaseName("ix_examples_vocabulary_id");
 
                     b.ToTable("examples", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "わたしは学生です。 (Watashi wa gakusei desu.) - Tôi là học sinh.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000100"),
+                            Title = "Giới thiệu bản thân",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "わたしは先生です。 (Watashi wa sensei desu.) - Tôi là giáo viên.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000100"),
+                            Title = "Giới thiệu nghề nghiệp",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000003"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "わたしは学生じゃありません。 - Tôi không phải học sinh.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000001"),
+                            Title = "Câu phủ định",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000004"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "あなたは会社員ですか。 - Bạn là nhân viên công ty phải không?",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000002"),
+                            Title = "Câu nghi vấn",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000005"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "わたしもベトナム人です。 - Tôi cũng là người Việt Nam.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000003"),
+                            Title = "Diễn tả sự tương đồng",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000006"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "これはわたしの本です。 - Đây là sách của tôi.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000004"),
+                            Title = "Diễn tả sở hữu",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000007"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "これは何ですか。 - Đây là cái gì?",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000005"),
+                            Title = "Chỉ định sự vật",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000008"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "毎日、日本語を勉強します。 - Tôi học tiếng Nhật mỗi ngày.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000006"),
+                            Title = "Diễn tả hành động",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000009"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "学校に行きます。 - Tôi đi đến trường.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000007"),
+                            Title = "Diễn tả địa điểm",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000010"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "友達と映画を見ます。 - Tôi xem phim cùng bạn.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000009"),
+                            Title = "Diễn tả cùng với ai",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000011"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "わたしはベトナム人です。 - Tôi là người Việt Nam.",
+                            Title = "Giới thiệu bản thân",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000101")
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000012"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "わたしの名前はアンです。 - Tên tôi là An.",
+                            Title = "Nói về bản thân",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000101")
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000013"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "あなたは学生ですか。 - Bạn là học sinh phải không?",
+                            Title = "Hỏi thông tin",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000102")
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000014"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "毎朝、パンを食べる。 - Mỗi sáng tôi ăn bánh mì.",
+                            Title = "Thể từ điển",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000103")
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000015"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "毎日、ご飯を食べます。 - Tôi ăn cơm mỗi ngày.",
+                            Title = "Thể ます",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000103")
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000016"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "わたしは大学の学生です。 - Tôi là sinh viên đại học.",
+                            Title = "学生",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000001")
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000017"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "田中先生は日本語の先生です。 - Thầy Tanaka là giáo viên tiếng Nhật.",
+                            Title = "先生",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000002")
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000018"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "図書館で本を読みます。 - Tôi đọc sách ở thư viện.",
+                            Title = "本",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000004")
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000019"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "明日、学校に行きます。 - Ngày mai tôi đi đến trường.",
+                            Title = "行く",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000013")
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000020"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "駅で友達を見つけました。 - Tôi đã tìm thấy bạn ở nhà ga.",
+                            Title = "見つける",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000018")
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000021"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "日本（にほん） - Nhật Bản.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000100"),
+                            Title = "日本",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000022"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "日曜日（にちようび）は休みです。 - Chủ nhật là ngày nghỉ.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000100"),
+                            Title = "日曜日",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000023"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "月曜日（げつようび）に学校へ行きます。 - Tôi đi học vào thứ Hai.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000001"),
+                            Title = "月曜日",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000024"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "火曜日（かようび）に友達と会います。 - Tôi gặp bạn vào thứ Ba.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000002"),
+                            Title = "火曜日",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000025"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "田中さんは日本人です。 - Anh Tanaka là người Nhật.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000007"),
+                            Title = "日本人",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000026"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "毎日、学校で日本語を勉強します。 - Mỗi ngày tôi học tiếng Nhật ở trường.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000012"),
+                            Title = "学校",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000027"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "わたしは大学生です。 - Tôi là sinh viên đại học.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000013"),
+                            Title = "学生",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000028"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "駅前にコンビニがあります。 - Có cửa hàng tiện lợi trước nhà ga.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000022"),
+                            Title = "駅前",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000029"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "日本で働いた経験があります。 - Tôi có kinh nghiệm làm việc tại Nhật Bản.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000031"),
+                            Title = "経験",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-0000-0000-0000-000000000030"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "天気は体調に影響します。 - Thời tiết ảnh hưởng đến tình trạng sức khỏe.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000040"),
+                            Title = "影響",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Grammar", b =>
@@ -106,34 +380,43 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         .HasColumnName("created_at");
 
                     b.Property<string>("Explanation")
-                        .HasColumnType("text")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
                         .HasColumnName("explanation");
 
                     b.Property<Guid>("LessonId")
                         .HasColumnType("uuid")
                         .HasColumnName("lesson_id");
 
-                    b.Property<int>("Level")
-                        .HasColumnType("integer")
+                    b.Property<string>("Level")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("N5")
                         .HasColumnName("level");
 
                     b.Property<string>("Meaning")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasDefaultValue("")
                         .HasColumnName("meaning");
-
-                    b.PrimitiveCollection<List<string>>("Notes")
-                        .HasColumnType("text[]")
-                        .HasColumnName("notes");
 
                     b.Property<string>("Pattern")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasDefaultValue("")
                         .HasColumnName("pattern");
 
                     b.Property<string>("Structure")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasDefaultValue("")
                         .HasColumnName("structure");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -146,6 +429,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                     b.HasIndex("LessonId")
                         .HasDatabaseName("ix_grammars_lesson_id");
 
+                    b.HasIndex("Level")
+                        .HasDatabaseName("ix_grammars_level");
+
+                    b.HasIndex("Pattern")
+                        .HasDatabaseName("ix_grammars_pattern");
+
                     b.ToTable("grammars", (string)null);
 
                     b.HasData(
@@ -155,9 +444,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Dùng để giới thiệu hoặc mô tả danh tính, trạng thái.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000100"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Là...",
-                            Notes = new List<string> { "Danh từ đứng trước は là chủ đề." },
                             Pattern = "〜です",
                             Structure = "N は N です",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -168,9 +456,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Dạng phủ định của です, dùng để phủ định danh từ.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000100"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Không phải là...",
-                            Notes = new List<string> { "Văn viết/trang trọng dùng ではありません.", "Ví dụ: わたしは学生じゃありません。(Tôi không phải học sinh.)" },
                             Pattern = "〜じゃありません",
                             Structure = "N は N じゃありません",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -181,9 +468,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Thêm か vào cuối câu để tạo câu hỏi Yes/No.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000100"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "...phải không?",
-                            Notes = new List<string> { "Trả lời: はい、そうです / いいえ、ちがいます。", "Ví dụ: あなたは先生ですか。(Bạn là giáo viên à?)" },
                             Pattern = "〜ですか",
                             Structure = "S + ですか",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -194,9 +480,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Trợ từ も thay thế は hoặc が để chỉ sự giống nhau, 'cũng'.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000100"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Cũng là...",
-                            Notes = new List<string> { "Ví dụ: わたしも学生です。(Tôi cũng là học sinh.)" },
                             Pattern = "〜も",
                             Structure = "N も N です",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -207,9 +492,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Trợ từ の nối hai danh từ, thể hiện sở hữu, thuộc tính hoặc nguồn gốc.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000100"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "N2 của N1",
-                            Notes = new List<string> { "Ví dụ: わたしの本 (Sách của tôi).", "Cũng dùng để nói về lĩnh vực: 日本語の先生 (Giáo viên tiếng Nhật)." },
                             Pattern = "〜の",
                             Structure = "N1 の N2",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -220,9 +504,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Chỉ định đồ vật theo khoảng cách: gần người nói, gần người nghe, xa cả hai.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000001"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Cái này / cái đó / cái kia là...",
-                            Notes = new List<string> { "これ: gần người nói; それ: gần người nghe; あれ: xa cả hai.", "Hỏi: これは何ですか。(Đây là cái gì?)" },
                             Pattern = "これ/それ/あれ",
                             Structure = "これ/それ/あれ は N です",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -233,9 +516,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Trợ từ に chỉ điểm đến của các động từ di chuyển (行きます、来ます、帰ります).",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000004"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Đi đến...",
-                            Notes = new List<string> { "Ví dụ: 学校に行きます。(Tôi đi đến trường.)" },
                             Pattern = "〜に行きます",
                             Structure = "Địa điểm に 行きます",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -246,9 +528,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Diễn tả hành động thực hiện cùng người khác.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000004"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Cùng với N làm gì",
-                            Notes = new List<string> { "Ví dụ: 友達と一緒に映画を見ます。(Tôi xem phim cùng bạn.)" },
                             Pattern = "〜と一緒に",
                             Structure = "N と 一緒に V ます",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -259,9 +540,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Trợ từ を đánh dấu tân ngữ trực tiếp của động từ.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000005"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Làm (hành động) với N",
-                            Notes = new List<string> { "Ví dụ: パンを食べます。(Tôi ăn bánh mì.)", "を đọc là 'o'." },
                             Pattern = "〜を〜ます",
                             Structure = "N を V ます",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -272,9 +552,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Trợ từ で chỉ nơi diễn ra hành động.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000005"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Làm gì ở đâu",
-                            Notes = new List<string> { "Khác với に (nơi tồn tại/điểm đến).", "Ví dụ: 図書館で勉強します。(Tôi học ở thư viện.)" },
                             Pattern = "〜で〜ます",
                             Structure = "Địa điểm で V ます",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -285,9 +564,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Dùng để mời, rủ ai đó làm gì một cách lịch sự.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000005"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Bạn có... không? (rủ rê)",
-                            Notes = new List<string> { "Ví dụ: いっしょに行きませんか。(Cùng đi nhé?)", "Đáp lại đồng ý: いいですね。/ ええ、ぜひ。" },
                             Pattern = "〜ませんか",
                             Structure = "V ませんか",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -298,9 +576,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Dùng để đề nghị hoặc chủ động rủ cùng làm việc gì.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000005"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Cùng... nào",
-                            Notes = new List<string> { "Ví dụ: 休みましょう。(Nghỉ thôi nào.)", "Thường dùng để đáp lại câu rủ ませんか." },
                             Pattern = "〜ましょう",
                             Structure = "V ましょう",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -311,9 +588,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Diễn tả mong muốn sở hữu một vật.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000020"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Muốn có N",
-                            Notes = new List<string> { "Dùng が trước ほしい.", "Chủ yếu dùng cho ngôi thứ nhất và câu hỏi ngôi thứ hai." },
                             Pattern = "〜がほしいです",
                             Structure = "N が ほしいです",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -324,9 +600,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Diễn tả mong muốn thực hiện một hành động.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000020"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Muốn làm gì",
-                            Notes = new List<string> { "Tân ngữ có thể dùng を hoặc が.", "Ví dụ: 日本へ行きたいです。(Tôi muốn đi Nhật.)" },
                             Pattern = "〜たいです",
                             Structure = "V(ます bỏ ます) たいです",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -337,9 +612,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Diễn tả hành động đang diễn ra hoặc trạng thái kéo dài.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000021"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Đang làm...",
-                            Notes = new List<string> { "Ví dụ: 今、ご飯を食べています。(Bây giờ tôi đang ăn cơm.)", "Cũng dùng cho thói quen và trạng thái: 結婚しています。" },
                             Pattern = "〜ています",
                             Structure = "V て います",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -350,9 +624,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Explanation = "Dùng để nhờ vả, yêu cầu hoặc chỉ dẫn lịch sự.",
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000021"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Hãy làm... / Xin hãy...",
-                            Notes = new List<string> { "Ví dụ: ここに名前を書いてください。(Hãy viết tên vào đây.)" },
                             Pattern = "〜てください",
                             Structure = "V て ください",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -368,41 +641,51 @@ namespace RenshyuuNihongoApi.Data.Migrations
 
                     b.Property<string>("Character")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("character");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
 
-                    b.Property<string>("Kana")
+                    b.PrimitiveCollection<List<string>>("KunYomi")
                         .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("kana");
-
-                    b.Property<string>("Kunyomi")
-                        .HasColumnType("text")
-                        .HasColumnName("kunyomi");
+                        .HasColumnType("text[]")
+                        .HasColumnName("kun_yomi");
 
                     b.Property<Guid>("LessonId")
                         .HasColumnType("uuid")
                         .HasColumnName("lesson_id");
 
-                    b.Property<int>("Level")
-                        .HasColumnType("integer")
+                    b.Property<string>("Level")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("N5")
                         .HasColumnName("level");
 
                     b.Property<string>("Meaning")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("meaning");
 
-                    b.Property<string>("Onyomi")
-                        .HasColumnType("text")
-                        .HasColumnName("onyomi");
+                    b.PrimitiveCollection<List<string>>("OnYomi")
+                        .IsRequired()
+                        .HasColumnType("text[]")
+                        .HasColumnName("on_yomi");
+
+                    b.Property<string>("SinoVi")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("sino_vi");
 
                     b.Property<int?>("StrokeCount")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
+                        .HasDefaultValue(0)
                         .HasColumnName("stroke_count");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -423,12 +706,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000100"),
                             Character = "日",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "ひ",
-                            Kunyomi = "ひ、か",
+                            KunYomi = new List<string> { "ひ", "か" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000100"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Ngày, mặt trời",
-                            Onyomi = "ニチ",
+                            OnYomi = new List<string> { "ニチ" },
+                            SinoVi = "ひ",
                             StrokeCount = 4,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -437,12 +720,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000001"),
                             Character = "月",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "つき",
-                            Kunyomi = "つき",
+                            KunYomi = new List<string> { "つき" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000100"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Tháng, mặt trăng",
-                            Onyomi = "ゲツ、ガツ",
+                            OnYomi = new List<string> { "ゲツ", "ガツ" },
+                            SinoVi = "つき",
                             StrokeCount = 4,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -451,12 +734,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000002"),
                             Character = "火",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "ひ",
-                            Kunyomi = "ひ",
+                            KunYomi = new List<string> { "ひ" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000100"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Lửa",
-                            Onyomi = "カ",
+                            OnYomi = new List<string> { "カ" },
+                            SinoVi = "ひ",
                             StrokeCount = 4,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -465,12 +748,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000003"),
                             Character = "水",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "みず",
-                            Kunyomi = "みず",
+                            KunYomi = new List<string> { "みず" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000100"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Nước",
-                            Onyomi = "スイ",
+                            OnYomi = new List<string> { "スイ" },
+                            SinoVi = "みず",
                             StrokeCount = 4,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -479,12 +762,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000004"),
                             Character = "木",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "き",
-                            Kunyomi = "き",
+                            KunYomi = new List<string> { "き" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000100"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Cây, gỗ",
-                            Onyomi = "モク、ボク",
+                            OnYomi = new List<string> { "モク", "ボク" },
+                            SinoVi = "き",
                             StrokeCount = 4,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -493,12 +776,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000005"),
                             Character = "金",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "かね",
-                            Kunyomi = "かね、かな",
+                            KunYomi = new List<string> { "かね", "かな" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000100"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Vàng, tiền",
-                            Onyomi = "キン、コン",
+                            OnYomi = new List<string> { "キン", "コン" },
+                            SinoVi = "かね",
                             StrokeCount = 8,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -507,12 +790,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000006"),
                             Character = "土",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "つち",
-                            Kunyomi = "つち",
+                            KunYomi = new List<string> { "つち" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000100"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Đất",
-                            Onyomi = "ド、ト",
+                            OnYomi = new List<string> { "ド", "ト" },
+                            SinoVi = "つち",
                             StrokeCount = 3,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -521,12 +804,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000007"),
                             Character = "人",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "ひと",
-                            Kunyomi = "ひと",
+                            KunYomi = new List<string> { "ひと" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000100"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Người",
-                            Onyomi = "ジン、ニン",
+                            OnYomi = new List<string> { "ジン", "ニン" },
+                            SinoVi = "ひと",
                             StrokeCount = 2,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -535,12 +818,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000008"),
                             Character = "山",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "やま",
-                            Kunyomi = "やま",
+                            KunYomi = new List<string> { "やま" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000001"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Núi",
-                            Onyomi = "サン",
+                            OnYomi = new List<string> { "サン" },
+                            SinoVi = "やま",
                             StrokeCount = 3,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -549,12 +832,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000009"),
                             Character = "川",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "かわ",
-                            Kunyomi = "かわ",
+                            KunYomi = new List<string> { "かわ" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000001"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Sông",
-                            Onyomi = "セン",
+                            OnYomi = new List<string> { "セン" },
+                            SinoVi = "かわ",
                             StrokeCount = 3,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -563,12 +846,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000010"),
                             Character = "大",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "おお",
-                            Kunyomi = "おお(きい)",
+                            KunYomi = new List<string> { "おお(きい)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000001"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Lớn, to",
-                            Onyomi = "ダイ、タイ",
+                            OnYomi = new List<string> { "ダイ", "タイ" },
+                            SinoVi = "おお",
                             StrokeCount = 3,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -577,12 +860,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000011"),
                             Character = "小",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "ちい",
-                            Kunyomi = "ちい(さい)、こ、お",
+                            KunYomi = new List<string> { "ちい(さい)", "こ", "お" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000001"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Nhỏ",
-                            Onyomi = "ショウ",
+                            OnYomi = new List<string> { "ショウ" },
+                            SinoVi = "ちい",
                             StrokeCount = 3,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -591,12 +874,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000012"),
                             Character = "学",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "まな",
-                            Kunyomi = "まな(ぶ)",
+                            KunYomi = new List<string> { "まな(ぶ)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000002"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Học",
-                            Onyomi = "ガク",
+                            OnYomi = new List<string> { "ガク" },
+                            SinoVi = "まな",
                             StrokeCount = 8,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -605,12 +888,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000013"),
                             Character = "生",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "い",
-                            Kunyomi = "い(きる)、う(まれる)、なま",
+                            KunYomi = new List<string> { "い(きる)", "う(まれる)", "なま" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000002"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Sống, sinh",
-                            Onyomi = "セイ、ショウ",
+                            OnYomi = new List<string> { "セイ", "ショウ" },
+                            SinoVi = "い",
                             StrokeCount = 5,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -619,12 +902,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000014"),
                             Character = "先",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "さき",
-                            Kunyomi = "さき",
+                            KunYomi = new List<string> { "さき" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000002"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Trước, tiên",
-                            Onyomi = "セン",
+                            OnYomi = new List<string> { "セン" },
+                            SinoVi = "さき",
                             StrokeCount = 6,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -633,12 +916,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000015"),
                             Character = "本",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "ほん",
-                            Kunyomi = "もと",
+                            KunYomi = new List<string> { "もと" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000003"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Sách, gốc",
-                            Onyomi = "ホン",
+                            OnYomi = new List<string> { "ホン" },
+                            SinoVi = "ほん",
                             StrokeCount = 5,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -647,12 +930,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000016"),
                             Character = "車",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "くるま",
-                            Kunyomi = "くるま",
+                            KunYomi = new List<string> { "くるま" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000004"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Xe",
-                            Onyomi = "シャ",
+                            OnYomi = new List<string> { "シャ" },
+                            SinoVi = "くるま",
                             StrokeCount = 7,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -661,12 +944,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000017"),
                             Character = "行",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "い",
-                            Kunyomi = "い(く)、おこな(う)",
+                            KunYomi = new List<string> { "い(く)", "おこな(う)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000004"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Đi",
-                            Onyomi = "コウ、ギョウ",
+                            OnYomi = new List<string> { "コウ", "ギョウ" },
+                            SinoVi = "い",
                             StrokeCount = 6,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -675,12 +958,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000018"),
                             Character = "食",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "た",
-                            Kunyomi = "た(べる)、く(う)",
+                            KunYomi = new List<string> { "た(べる)", "く(う)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000005"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Ăn",
-                            Onyomi = "ショク",
+                            OnYomi = new List<string> { "ショク" },
+                            SinoVi = "た",
                             StrokeCount = 9,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -689,12 +972,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000019"),
                             Character = "飲",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "の",
-                            Kunyomi = "の(む)",
+                            KunYomi = new List<string> { "の(む)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000005"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Uống",
-                            Onyomi = "イン",
+                            OnYomi = new List<string> { "イン" },
+                            SinoVi = "の",
                             StrokeCount = 12,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -703,12 +986,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000020"),
                             Character = "見",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "み",
-                            Kunyomi = "み(る)",
+                            KunYomi = new List<string> { "み(る)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000005"),
-                            Level = 5,
+                            Level = "N5",
                             Meaning = "Nhìn, thấy",
-                            Onyomi = "ケン",
+                            OnYomi = new List<string> { "ケン" },
+                            SinoVi = "み",
                             StrokeCount = 7,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -717,12 +1000,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000021"),
                             Character = "町",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "まち",
-                            Kunyomi = "まち",
+                            KunYomi = new List<string> { "まち" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000006"),
-                            Level = 4,
+                            Level = "N4",
                             Meaning = "Thị trấn, phố",
-                            Onyomi = "チョウ",
+                            OnYomi = new List<string> { "チョウ" },
+                            SinoVi = "まち",
                             StrokeCount = 7,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -731,12 +1014,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000022"),
                             Character = "駅",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "えき",
-                            Kunyomi = "",
+                            KunYomi = new List<string>(),
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000006"),
-                            Level = 4,
+                            Level = "N4",
                             Meaning = "Ga tàu",
-                            Onyomi = "エキ",
+                            OnYomi = new List<string> { "エキ" },
+                            SinoVi = "えき",
                             StrokeCount = 14,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -745,12 +1028,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000023"),
                             Character = "院",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "いん",
-                            Kunyomi = "",
+                            KunYomi = new List<string>(),
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000007"),
-                            Level = 4,
+                            Level = "N4",
                             Meaning = "Viện, học viện",
-                            Onyomi = "イン",
+                            OnYomi = new List<string> { "イン" },
+                            SinoVi = "いん",
                             StrokeCount = 10,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -759,12 +1042,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000024"),
                             Character = "病",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "びょう",
-                            Kunyomi = "や(む)、やまい",
+                            KunYomi = new List<string> { "や(む)", "やまい" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000007"),
-                            Level = 4,
+                            Level = "N4",
                             Meaning = "Bệnh",
-                            Onyomi = "ビョウ、ヘイ",
+                            OnYomi = new List<string> { "ビョウ", "ヘイ" },
+                            SinoVi = "びょう",
                             StrokeCount = 10,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -773,12 +1056,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000025"),
                             Character = "運",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "うん",
-                            Kunyomi = "はこ(ぶ)",
+                            KunYomi = new List<string> { "はこ(ぶ)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000008"),
-                            Level = 4,
+                            Level = "N4",
                             Meaning = "Vận chuyển, vận",
-                            Onyomi = "ウン",
+                            OnYomi = new List<string> { "ウン" },
+                            SinoVi = "うん",
                             StrokeCount = 12,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -787,12 +1070,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000026"),
                             Character = "動",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "うご",
-                            Kunyomi = "うご(く)",
+                            KunYomi = new List<string> { "うご(く)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000008"),
-                            Level = 4,
+                            Level = "N4",
                             Meaning = "Động, chuyển động",
-                            Onyomi = "ドウ",
+                            OnYomi = new List<string> { "ドウ" },
+                            SinoVi = "うご",
                             StrokeCount = 11,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -801,12 +1084,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000027"),
                             Character = "英",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "えい",
-                            Kunyomi = "",
+                            KunYomi = new List<string>(),
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000009"),
-                            Level = 4,
+                            Level = "N4",
                             Meaning = "Anh (nước Anh)",
-                            Onyomi = "エイ",
+                            OnYomi = new List<string> { "エイ" },
+                            SinoVi = "えい",
                             StrokeCount = 8,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -815,12 +1098,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000028"),
                             Character = "教",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "おし",
-                            Kunyomi = "おし(える)",
+                            KunYomi = new List<string> { "おし(える)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000009"),
-                            Level = 4,
+                            Level = "N4",
                             Meaning = "Dạy, giáo",
-                            Onyomi = "キョウ",
+                            OnYomi = new List<string> { "キョウ" },
+                            SinoVi = "おし",
                             StrokeCount = 11,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -829,12 +1112,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000029"),
                             Character = "験",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "けん",
-                            Kunyomi = "",
+                            KunYomi = new List<string>(),
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000010"),
-                            Level = 4,
+                            Level = "N4",
                             Meaning = "Nghiệm, thi",
-                            Onyomi = "ケン",
+                            OnYomi = new List<string> { "ケン" },
+                            SinoVi = "けん",
                             StrokeCount = 18,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -843,12 +1126,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000030"),
                             Character = "屋",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "や",
-                            Kunyomi = "や",
+                            KunYomi = new List<string> { "や" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000010"),
-                            Level = 4,
+                            Level = "N4",
                             Meaning = "Nhà, cửa hàng",
-                            Onyomi = "オク",
+                            OnYomi = new List<string> { "オク" },
+                            SinoVi = "や",
                             StrokeCount = 9,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -857,12 +1140,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000031"),
                             Character = "政",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "せい",
-                            Kunyomi = "まつりごと",
+                            KunYomi = new List<string> { "まつりごと" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000011"),
-                            Level = 3,
+                            Level = "N3",
                             Meaning = "Chính trị",
-                            Onyomi = "セイ、ショウ",
+                            OnYomi = new List<string> { "セイ", "ショウ" },
+                            SinoVi = "せい",
                             StrokeCount = 9,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -871,12 +1154,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000032"),
                             Character = "経",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "けい",
-                            Kunyomi = "へ(る)",
+                            KunYomi = new List<string> { "へ(る)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000011"),
-                            Level = 3,
+                            Level = "N3",
                             Meaning = "Kinh, trải qua",
-                            Onyomi = "ケイ、キョウ",
+                            OnYomi = new List<string> { "ケイ", "キョウ" },
+                            SinoVi = "けい",
                             StrokeCount = 11,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -885,12 +1168,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000033"),
                             Character = "済",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "さい",
-                            Kunyomi = "す(む)、す(ます)",
+                            KunYomi = new List<string> { "す(む)", "す(ます)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000012"),
-                            Level = 3,
+                            Level = "N3",
                             Meaning = "Xong, cứu giúp",
-                            Onyomi = "サイ",
+                            OnYomi = new List<string> { "サイ" },
+                            SinoVi = "さい",
                             StrokeCount = 11,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -899,12 +1182,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000034"),
                             Character = "理",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "り",
-                            Kunyomi = "",
+                            KunYomi = new List<string>(),
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000012"),
-                            Level = 3,
+                            Level = "N3",
                             Meaning = "Lý, lẽ",
-                            Onyomi = "リ",
+                            OnYomi = new List<string> { "リ" },
+                            SinoVi = "り",
                             StrokeCount = 11,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -913,12 +1196,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000035"),
                             Character = "由",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "ゆう",
-                            Kunyomi = "よし",
+                            KunYomi = new List<string> { "よし" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000013"),
-                            Level = 3,
+                            Level = "N3",
                             Meaning = "Lý do, nguyên do",
-                            Onyomi = "ユウ、ユ、ユイ",
+                            OnYomi = new List<string> { "ユウ", "ユ", "ユイ" },
+                            SinoVi = "ゆう",
                             StrokeCount = 5,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -927,12 +1210,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000036"),
                             Character = "質",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "しつ",
-                            Kunyomi = "",
+                            KunYomi = new List<string>(),
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000013"),
-                            Level = 3,
+                            Level = "N3",
                             Meaning = "Chất, chất lượng",
-                            Onyomi = "シツ、シチ、チ",
+                            OnYomi = new List<string> { "シツ", "シチ", "チ" },
+                            SinoVi = "しつ",
                             StrokeCount = 15,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -941,12 +1224,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000037"),
                             Character = "決",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "き",
-                            Kunyomi = "き(める)、き(まる)",
+                            KunYomi = new List<string> { "き(める)", "き(まる)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000014"),
-                            Level = 3,
+                            Level = "N3",
                             Meaning = "Quyết định",
-                            Onyomi = "ケツ",
+                            OnYomi = new List<string> { "ケツ" },
+                            SinoVi = "き",
                             StrokeCount = 7,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -955,12 +1238,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000038"),
                             Character = "持",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "も",
-                            Kunyomi = "も(つ)",
+                            KunYomi = new List<string> { "も(つ)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000014"),
-                            Level = 3,
+                            Level = "N3",
                             Meaning = "Cầm, mang, giữ",
-                            Onyomi = "ジ",
+                            OnYomi = new List<string> { "ジ" },
+                            SinoVi = "も",
                             StrokeCount = 9,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -969,12 +1252,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000039"),
                             Character = "維",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "い",
-                            Kunyomi = "",
+                            KunYomi = new List<string>(),
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000015"),
-                            Level = 2,
+                            Level = "N2",
                             Meaning = "Duy (duy trì)",
-                            Onyomi = "イ",
+                            OnYomi = new List<string> { "イ" },
+                            SinoVi = "い",
                             StrokeCount = 14,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -983,12 +1266,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000040"),
                             Character = "影",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "かげ",
-                            Kunyomi = "かげ",
+                            KunYomi = new List<string> { "かげ" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000015"),
-                            Level = 2,
+                            Level = "N2",
                             Meaning = "Bóng, ảnh hưởng",
-                            Onyomi = "エイ",
+                            OnYomi = new List<string> { "エイ" },
+                            SinoVi = "かげ",
                             StrokeCount = 15,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -997,12 +1280,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000041"),
                             Character = "響",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "ひび",
-                            Kunyomi = "ひび(く)",
+                            KunYomi = new List<string> { "ひび(く)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000016"),
-                            Level = 2,
+                            Level = "N2",
                             Meaning = "Vang, âm hưởng",
-                            Onyomi = "キョウ",
+                            OnYomi = new List<string> { "キョウ" },
+                            SinoVi = "ひび",
                             StrokeCount = 20,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -1011,12 +1294,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000042"),
                             Character = "承",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "しょう",
-                            Kunyomi = "うけたまわ(る)",
+                            KunYomi = new List<string> { "うけたまわ(る)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000016"),
-                            Level = 2,
+                            Level = "N2",
                             Meaning = "Tiếp nhận, thừa",
-                            Onyomi = "ショウ",
+                            OnYomi = new List<string> { "ショウ" },
+                            SinoVi = "しょう",
                             StrokeCount = 8,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -1025,12 +1308,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000043"),
                             Character = "傾",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "かたむ",
-                            Kunyomi = "かたむ(く)",
+                            KunYomi = new List<string> { "かたむ(く)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000017"),
-                            Level = 2,
+                            Level = "N2",
                             Meaning = "Nghiêng, khuynh",
-                            Onyomi = "ケイ",
+                            OnYomi = new List<string> { "ケイ" },
+                            SinoVi = "かたむ",
                             StrokeCount = 13,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -1039,12 +1322,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000044"),
                             Character = "憂",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "うれ",
-                            Kunyomi = "うれ(い)、う(い)",
+                            KunYomi = new List<string> { "うれ(い)", "う(い)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000018"),
-                            Level = 1,
+                            Level = "N1",
                             Meaning = "Lo, ưu",
-                            Onyomi = "ユウ",
+                            OnYomi = new List<string> { "ユウ" },
+                            SinoVi = "うれ",
                             StrokeCount = 15,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -1053,12 +1336,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000045"),
                             Character = "趨",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "すう",
-                            Kunyomi = "",
+                            KunYomi = new List<string>(),
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000018"),
-                            Level = 1,
+                            Level = "N1",
                             Meaning = "Xu hướng",
-                            Onyomi = "スウ",
+                            OnYomi = new List<string> { "スウ" },
+                            SinoVi = "すう",
                             StrokeCount = 17,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -1067,12 +1350,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000046"),
                             Character = "煩",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "はん",
-                            Kunyomi = "わずら(わしい)",
+                            KunYomi = new List<string> { "わずら(わしい)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000019"),
-                            Level = 1,
+                            Level = "N1",
                             Meaning = "Phiền, phức tạp",
-                            Onyomi = "ハン、ボン",
+                            OnYomi = new List<string> { "ハン", "ボン" },
+                            SinoVi = "はん",
                             StrokeCount = 13,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -1081,12 +1364,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("d4e5f6a7-0000-0000-0000-000000000047"),
                             Character = "瞬",
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Kana = "しゅん",
-                            Kunyomi = "またた(く)",
+                            KunYomi = new List<string> { "またた(く)" },
                             LessonId = new Guid("b2c3d4e5-0000-0000-0000-000000000019"),
-                            Level = 1,
+                            Level = "N1",
                             Meaning = "Chớp mắt, thoáng",
-                            Onyomi = "シュン",
+                            OnYomi = new List<string> { "シュン" },
+                            SinoVi = "しゅん",
                             StrokeCount = 18,
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
@@ -1112,15 +1395,28 @@ namespace RenshyuuNihongoApi.Data.Migrations
 
                     b.Property<string>("Level")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("text")
+                        .HasDefaultValue("N5")
                         .HasColumnName("level");
 
                     b.Property<string>("Source")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("text")
+                        .HasDefaultValue("OTHER")
                         .HasColumnName("source");
 
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasDefaultValue("")
+                        .HasColumnName("title");
+
                     b.Property<DateTime>("UpdatedAt")
-                        .ValueGeneratedOnAddOrUpdate()
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
@@ -1147,7 +1443,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 1,
                             Level = "N5",
-                            Source = "Minna no Nihongo",
+                            Source = "MINNA_NO_NIHONGO_N5",
+                            Title = "Minna no Nihongo - Bài 1",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1156,7 +1453,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 2,
                             Level = "N5",
-                            Source = "Minna no Nihongo",
+                            Source = "MINNA_NO_NIHONGO_N5",
+                            Title = "Minna no Nihongo - Bài 2",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1165,7 +1463,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 3,
                             Level = "N5",
-                            Source = "Minna no Nihongo",
+                            Source = "MINNA_NO_NIHONGO_N5",
+                            Title = "Minna no Nihongo - Bài 3",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1174,7 +1473,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 4,
                             Level = "N5",
-                            Source = "Minna no Nihongo",
+                            Source = "MINNA_NO_NIHONGO_N5",
+                            Title = "Minna no Nihongo - Bài 4",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1183,7 +1483,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 5,
                             Level = "N5",
-                            Source = "Minna no Nihongo",
+                            Source = "MINNA_NO_NIHONGO_N5",
+                            Title = "Minna no Nihongo - Bài 5",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1192,7 +1493,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 6,
                             Level = "N5",
-                            Source = "Minna no Nihongo",
+                            Source = "MINNA_NO_NIHONGO_N5",
+                            Title = "Minna no Nihongo - Bài 6",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1201,7 +1503,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 13,
                             Level = "N5",
-                            Source = "Minna no Nihongo",
+                            Source = "MINNA_NO_NIHONGO_N5",
+                            Title = "Minna no Nihongo - Bài 13",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1210,7 +1513,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 14,
                             Level = "N5",
-                            Source = "Minna no Nihongo",
+                            Source = "MINNA_NO_NIHONGO_N5",
+                            Title = "Minna no Nihongo - Bài 14",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1219,7 +1523,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 26,
                             Level = "N4",
-                            Source = "Minna no Nihongo",
+                            Source = "MINNA_NO_NIHONGO_N4",
+                            Title = "Minna no Nihongo - Bài 26",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1228,7 +1533,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 27,
                             Level = "N4",
-                            Source = "Minna no Nihongo",
+                            Source = "MINNA_NO_NIHONGO_N4",
+                            Title = "Minna no Nihongo - Bài 27",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1237,7 +1543,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 28,
                             Level = "N4",
-                            Source = "Minna no Nihongo",
+                            Source = "MINNA_NO_NIHONGO_N4",
+                            Title = "Minna no Nihongo - Bài 28",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1246,7 +1553,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 29,
                             Level = "N4",
-                            Source = "Minna no Nihongo",
+                            Source = "MINNA_NO_NIHONGO_N4",
+                            Title = "Minna no Nihongo - Bài 29",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1255,7 +1563,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 30,
                             Level = "N4",
-                            Source = "Minna no Nihongo",
+                            Source = "MINNA_NO_NIHONGO_N4",
+                            Title = "Minna no Nihongo - Bài 30",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1264,7 +1573,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 51,
                             Level = "N3",
-                            Source = "Try! N3",
+                            Source = "TRY",
+                            Title = "Try! N3 - Bài 1",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1273,7 +1583,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 52,
                             Level = "N3",
-                            Source = "Try! N3",
+                            Source = "TRY",
+                            Title = "Try! N3 - Bài 2",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1282,7 +1593,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 53,
                             Level = "N3",
-                            Source = "Try! N3",
+                            Source = "TRY",
+                            Title = "Try! N3 - Bài 3",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1291,7 +1603,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 54,
                             Level = "N3",
-                            Source = "Try! N3",
+                            Source = "TRY",
+                            Title = "Try! N3 - Bài 4",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1300,7 +1613,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 71,
                             Level = "N2",
-                            Source = "Shin Kanzen Master N2",
+                            Source = "SOUMATOME",
+                            Title = "Shin Kanzen Master N2 - Bài 1",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1309,7 +1623,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 72,
                             Level = "N2",
-                            Source = "Shin Kanzen Master N2",
+                            Source = "SOUMATOME",
+                            Title = "Shin Kanzen Master N2 - Bài 2",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1318,7 +1633,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 73,
                             Level = "N2",
-                            Source = "Shin Kanzen Master N2",
+                            Source = "SOUMATOME",
+                            Title = "Shin Kanzen Master N2 - Bài 3",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1327,7 +1643,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 91,
                             Level = "N1",
-                            Source = "Shin Kanzen Master N1",
+                            Source = "SOUMATOME",
+                            Title = "Shin Kanzen Master N1 - Bài 1",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
@@ -1336,7 +1653,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             LessonNumber = 92,
                             Level = "N1",
-                            Source = "Shin Kanzen Master N1",
+                            Source = "SOUMATOME",
+                            Title = "Shin Kanzen Master N1 - Bài 2",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
@@ -1371,6 +1689,512 @@ namespace RenshyuuNihongoApi.Data.Migrations
                             Id = new Guid("e5f6a7b8-0000-0000-0000-000000000100"),
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Level = 5,
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.Note", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("description");
+
+                    b.Property<Guid?>("GrammarId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("grammar_id");
+
+                    b.Property<Guid?>("KanjiId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("kanji_id");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("VocabularyId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("vocabulary_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_notes");
+
+                    b.HasIndex("GrammarId")
+                        .HasDatabaseName("ix_notes_grammar_id");
+
+                    b.HasIndex("KanjiId")
+                        .HasDatabaseName("ix_notes_kanji_id");
+
+                    b.HasIndex("VocabularyId")
+                        .HasDatabaseName("ix_notes_vocabulary_id");
+
+                    b.ToTable("notes", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Danh từ đứng trước は là chủ đề của câu.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000100"),
+                            Title = "Cách sử dụng",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Dùng để giới thiệu bản thân hoặc người khác.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000100"),
+                            Title = "Lưu ý",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000003"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Văn viết hoặc cách nói trang trọng sử dụng ではありません.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000001"),
+                            Title = "Cách phủ định",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000004"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "わたしは学生じゃありません。(Tôi không phải học sinh.)",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000001"),
+                            Title = "Ví dụ",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000005"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Có thể trả lời はい、そうです hoặc いいえ、ちがいます。",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000002"),
+                            Title = "Cách trả lời",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000006"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "あなたは先生ですか。(Bạn là giáo viên à?)",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000002"),
+                            Title = "Ví dụ",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000007"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "わたしも学生です。(Tôi cũng là học sinh.)",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000003"),
+                            Title = "Ví dụ",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000008"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "わたしの本 (Sách của tôi).",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000004"),
+                            Title = "Ví dụ",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000009"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Trợ từ の cũng dùng để nói về lĩnh vực hoặc quan hệ sở thuộc. Ví dụ: 日本語の先生 (Giáo viên tiếng Nhật).",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000004"),
+                            Title = "Cách sử dụng",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000010"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "これ: gần người nói; それ: gần người nghe; あれ: xa cả hai.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000005"),
+                            Title = "Phân biệt",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000011"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "これは何ですか。(Đây là cái gì?)",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000005"),
+                            Title = "Ví dụ",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000012"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "学校に行きます。(Tôi đi đến trường.)",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000007"),
+                            Title = "Ví dụ",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000013"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "友達と一緒に映画を見ます。(Tôi xem phim cùng bạn.)",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000009"),
+                            Title = "Ví dụ",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000014"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Trợ từ を được đọc là 'o', không đọc là 'wo' trong tiếng Nhật hiện đại.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000006"),
+                            Title = "Cách đọc",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000015"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "に thường chỉ thời điểm, địa điểm tồn tại hoặc điểm đến; cần phân biệt với で.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000008"),
+                            Title = "Phân biệt",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000016"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Có thể đồng ý lời mời bằng いいですね。 hoặc ええ、ぜひ。",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000014"),
+                            Title = "Cách trả lời",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000017"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Thường được sử dụng để đáp lại lời mời có cấu trúc ませんか.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000015"),
+                            Title = "Cách sử dụng",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000018"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Sử dụng が trước 欲しい để diễn tả mong muốn có được một thứ gì đó.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000010"),
+                            Title = "Trợ từ",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000019"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "欲しい chủ yếu dùng cho mong muốn của người nói và thường dùng trong câu hỏi dành cho người nghe.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000010"),
+                            Title = "Lưu ý",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000020"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Tân ngữ trong một số cấu trúc có thể sử dụng を hoặc が tùy theo động từ và ngữ cảnh.",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000011"),
+                            Title = "Trợ từ",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000021"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "今、ご飯を食べています。(Bây giờ tôi đang ăn cơm.)",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000012"),
+                            Title = "Ví dụ",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000022"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "～ています cũng diễn tả thói quen hoặc trạng thái kết quả. Ví dụ: 結婚しています。",
+                            GrammarId = new Guid("a1b2c3d4-0000-0000-0000-000000000012"),
+                            Title = "Lưu ý",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000030"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "私（わたし）là đại từ nhân xưng ngôi thứ nhất, nghĩa là tôi. Đây là cách nói lịch sự và phổ biến.",
+                            Title = "Cách sử dụng",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000101")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000031"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "あなた có nghĩa là bạn. Trong giao tiếp tiếng Nhật, người ta thường gọi tên hoặc chức danh thay vì sử dụng あなた.",
+                            Title = "Lưu ý",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000102")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000032"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "食べる là động từ nhóm II (一段動詞). Dạng ます là 食べます, dạng て là 食べて.",
+                            Title = "Nhóm động từ",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000103")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000033"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "学生 gồm hai Kanji 学 (học) và 生 (sinh). Dùng để chỉ học sinh hoặc sinh viên.",
+                            Title = "Kanji",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000001")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000034"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "先生 được sử dụng để gọi giáo viên, bác sĩ hoặc người có chuyên môn. Không dùng 先生 để tự gọi bản thân.",
+                            Title = "Cách xưng hô",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000002")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000035"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "本 có cách đọc phổ biến là ほん (hon), nghĩa là sách. Ngoài ra còn có nghĩa là vật dài, thẳng khi dùng làm từ loại đếm.",
+                            Title = "Cách đọc",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000004")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000036"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "今日 đọc là きょう (kyou), là cách đọc đặc biệt, không đọc theo từng âm On thông thường.",
+                            Title = "Cách đọc đặc biệt",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000010")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000037"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "行く là động từ nhóm I. Dạng ます là 行きます, dạng て là 行って (ngoại lệ so với quy tắc thông thường).",
+                            Title = "Chia động từ",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000013")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000038"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "欲しい là tính từ đuôi い, thường kết hợp với trợ từ が để diễn tả mong muốn sở hữu một vật.",
+                            Title = "Ngữ pháp",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000016")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000039"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "見つける là động từ tha động từ (他動詞), mang nghĩa tìm thấy. Cặp tự động từ tương ứng là 見つかる.",
+                            Title = "Phân biệt",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000018")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000040"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "片付ける có nghĩa là dọn dẹp, sắp xếp đồ đạc. Ví dụ: 部屋を片付ける (dọn dẹp phòng).",
+                            Title = "Cách sử dụng",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000019")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000041"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "状況 thường được sử dụng trong văn viết và hội thoại để mô tả tình hình hoặc hoàn cảnh hiện tại.",
+                            Title = "Từ vựng",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000028")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000042"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "増える là tự động từ, diễn tả số lượng tăng lên. Tha động từ tương ứng là 増やす.",
+                            Title = "Phân biệt",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000030")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000043"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "維持 thường kết hợp với する thành 維持する, nghĩa là duy trì hoặc giữ nguyên trạng thái.",
+                            Title = "Cách sử dụng",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000036")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000044"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "煩雑 diễn tả sự phức tạp, rườm rà của công việc, thủ tục hoặc quy trình.",
+                            Title = "Cách sử dụng",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VocabularyId = new Guid("c3d4e5f6-0000-0000-0000-000000000041")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000045"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "日 có Onyomi là ニチ、ジツ và Kunyomi là ひ、か. Ví dụ: 日本（にほん）, 日曜日（にちようび）.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000100"),
+                            Title = "Onyomi và Kunyomi",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000046"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "月 có thể đọc là つき khi chỉ mặt trăng và ガツ khi chỉ tháng. Ví dụ: 月曜日（げつようび）, 一月（いちがつ）.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000001"),
+                            Title = "Từ ghép",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000047"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "火 có nghĩa là lửa. Ví dụ: 火曜日（かようび）, 火山（かざん）.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000002"),
+                            Title = "Từ ghép",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000048"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "人 có cách đọc phổ biến là ひと, ジン và ニン. Ví dụ: 日本人（にほんじん）, 三人（さんにん）.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000007"),
+                            Title = "Từ ghép",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000049"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "学 liên quan đến việc học tập. Ví dụ: 学校（がっこう）, 学生（がくせい）, 大学（だいがく）.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000012"),
+                            Title = "Từ ghép",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000050"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "生 có nhiều cách đọc tùy ngữ cảnh như セイ、ショウ、いきる、うまれる và なま. Cần học thông qua từ ghép.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000013"),
+                            Title = "Lưu ý",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000051"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "駅 thường xuất hiện trong các từ liên quan đến giao thông. Ví dụ: 駅前（えきまえ）, 駅員（えきいん）.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000022"),
+                            Title = "Từ ghép",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000052"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "病 thường kết hợp với 院 thành 病院（びょういん）, nghĩa là bệnh viện.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000024"),
+                            Title = "Từ ghép",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000053"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "経 có nghĩa liên quan đến kinh nghiệm, kinh tế hoặc trải qua. Ví dụ: 経験（けいけん）, 経済（けいざい）.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000031"),
+                            Title = "Từ ghép",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000054"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "決 có nghĩa quyết định. Ví dụ: 決定（けってい）, 決心（けっしん）, 解決（かいけつ）.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000037"),
+                            Title = "Từ ghép",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000055"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "維 thường xuất hiện trong 維持（いじ）, nghĩa là duy trì, giữ vững trạng thái.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000039"),
+                            Title = "Từ ghép",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000056"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "影 có Onyomi là エイ và Kunyomi là かげ. Ví dụ: 影響（えいきょう）, 人影（ひとかげ）.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000040"),
+                            Title = "Từ ghép",
+                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-0000-0000-0000-000000000057"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "憂 có nghĩa là lo lắng, ưu phiền. Ví dụ: 憂慮（ゆうりょ）, 憂鬱（ゆううつ）.",
+                            KanjiId = new Guid("d4e5f6a7-0000-0000-0000-000000000044"),
+                            Title = "Từ ghép",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
@@ -1435,6 +2259,52 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.RefreshToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime>("ExpiredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expired_at");
+
+                    b.Property<bool>("IsRevoked")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_revoked");
+
+                    b.Property<bool>("IsUsed")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_used");
+
+                    b.Property<string>("JwtId")
+                        .HasColumnType("text")
+                        .HasColumnName("jwt_id");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("UserId1")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id1");
+
+                    b.HasKey("Id")
+                        .HasName("pk_refresh_tokens");
+
+                    b.HasIndex("UserId1")
+                        .HasDatabaseName("ix_refresh_tokens_user_id1");
+
+                    b.ToTable("refresh_tokens", (string)null);
+                });
+
             modelBuilder.Entity("RenshyuuNihongoApi.Models.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1446,18 +2316,22 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
 
-                    b.Property<string>("Email")
+                    b.Property<string>("CurrentLevel")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("text")
-                        .HasColumnName("email");
+                        .HasDefaultValue("N5")
+                        .HasColumnName("current_level");
 
-                    b.Property<string>("Name")
-                        .HasColumnType("text")
-                        .HasColumnName("name");
+                    b.Property<string>("Email")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("email");
 
                     b.Property<string>("Password")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("password");
 
                     b.Property<string>("Role")
@@ -1472,7 +2346,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
 
                     b.Property<string>("Username")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("username");
 
                     b.HasKey("Id")
@@ -1482,6 +2357,10 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_users_email");
 
+                    b.HasIndex("Username")
+                        .IsUnique()
+                        .HasDatabaseName("ix_users_username");
+
                     b.ToTable("users", (string)null);
 
                     b.HasData(
@@ -1489,12 +2368,12 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         {
                             Id = new Guid("a7b8c9d0-0000-0000-0000-000000000100"),
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Email = "demo@renshyuu.local",
-                            Name = "Demo User",
+                            CurrentLevel = "N5",
+                            Email = "admin@renshyuu.local",
                             Password = "$2a$11$WCHb.33AJW2F/tNoR0Hcg.1kpYJVRuR1Gp8rXhhGBw9nOvk38Uqs6",
                             Role = "Administrator",
                             UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Username = "demo"
+                            Username = "admin"
                         });
                 });
 
@@ -1524,12 +2403,15 @@ namespace RenshyuuNihongoApi.Data.Migrations
 
                     b.Property<string>("Level")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("text")
+                        .HasDefaultValue("N5")
                         .HasColumnName("level");
 
                     b.Property<string>("Meaning")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("meaning");
 
                     b.Property<string>("Romaji")
@@ -1539,7 +2421,7 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         .HasColumnName("romaji");
 
                     b.Property<DateTime>("UpdatedAt")
-                        .ValueGeneratedOnAddOrUpdate()
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
@@ -1552,7 +2434,9 @@ namespace RenshyuuNihongoApi.Data.Migrations
 
                     b.Property<string>("WordType")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("text")
+                        .HasDefaultValue("OTHER")
                         .HasColumnName("word_type");
 
                     b.HasKey("Id")
@@ -2186,22 +3070,19 @@ namespace RenshyuuNihongoApi.Data.Migrations
                     b.HasOne("RenshyuuNihongoApi.Models.Grammar", "Grammar")
                         .WithMany("Examples")
                         .HasForeignKey("GrammarId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
+                        .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("fk_examples_grammars_grammar_id");
 
                     b.HasOne("RenshyuuNihongoApi.Models.Kanji", "Kanji")
                         .WithMany("Examples")
                         .HasForeignKey("KanjiId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
+                        .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("fk_examples_kanjis_kanji_id");
 
                     b.HasOne("RenshyuuNihongoApi.Models.Vocabulary", "Vocabulary")
                         .WithMany("Examples")
                         .HasForeignKey("VocabularyId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
                         .HasConstraintName("fk_examples_vocabularies_vocabulary_id");
 
                     b.Navigation("Grammar");
@@ -2235,6 +3116,33 @@ namespace RenshyuuNihongoApi.Data.Migrations
                     b.Navigation("Lesson");
                 });
 
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.Note", b =>
+                {
+                    b.HasOne("RenshyuuNihongoApi.Models.Grammar", "Grammar")
+                        .WithMany("Notes")
+                        .HasForeignKey("GrammarId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("fk_notes_grammars_grammar_id");
+
+                    b.HasOne("RenshyuuNihongoApi.Models.Kanji", "Kanji")
+                        .WithMany("Notes")
+                        .HasForeignKey("KanjiId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("fk_notes_kanjis_kanji_id");
+
+                    b.HasOne("RenshyuuNihongoApi.Models.Vocabulary", "Vocabulary")
+                        .WithMany("Notes")
+                        .HasForeignKey("VocabularyId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("fk_notes_vocabularies_vocabulary_id");
+
+                    b.Navigation("Grammar");
+
+                    b.Navigation("Kanji");
+
+                    b.Navigation("Vocabulary");
+                });
+
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Question", b =>
                 {
                     b.HasOne("RenshyuuNihongoApi.Models.MockTest", "MockTest")
@@ -2244,6 +3152,18 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         .HasConstraintName("fk_questions_mock_tests_mock_test_id");
 
                     b.Navigation("MockTest");
+                });
+
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.RefreshToken", b =>
+                {
+                    b.HasOne("RenshyuuNihongoApi.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId1")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_refresh_tokens_users_user_id1");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Vocabulary", b =>
@@ -2260,11 +3180,15 @@ namespace RenshyuuNihongoApi.Data.Migrations
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Grammar", b =>
                 {
                     b.Navigation("Examples");
+
+                    b.Navigation("Notes");
                 });
 
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Kanji", b =>
                 {
                     b.Navigation("Examples");
+
+                    b.Navigation("Notes");
                 });
 
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Lesson", b =>
@@ -2284,6 +3208,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Vocabulary", b =>
                 {
                     b.Navigation("Examples");
+
+                    b.Navigation("Notes");
                 });
 #pragma warning restore 612, 618
         }

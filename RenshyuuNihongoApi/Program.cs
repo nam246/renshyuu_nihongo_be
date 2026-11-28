@@ -2,6 +2,7 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using System.Text.Json.Serialization;
 using RenshyuuNihongoApi.Data;
 using RenshyuuNihongoApi.Middlewares;
 using RenshyuuNihongoApi.Services.Auth;
@@ -14,11 +15,14 @@ using RenshyuuNihongoApi.Services.Kanji;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 // builder.Services.AddOpenApi();
 
-// Add services to the container.
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(o =>
+        o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter())); // Serialize Enum thành chuỗi thay vì là 1 2 3 4.
+
 // builder.Services.AddEndpointsApiExplorer();
 
 // Database Context
@@ -27,7 +31,6 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention());
 
 // Dependency Injection Registrations
-// builder.Services.AddScoped<IUserRepository, UserRepository>(); // Loại bỏ Repositories Pattern
 builder.Services.Configure<JWTSettings>(builder.Configuration.GetSection("Jwt"));
 builder.Services.AddScoped<IJWTService, JWTService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
