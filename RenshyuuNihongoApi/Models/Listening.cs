@@ -1,15 +1,14 @@
-using Microsoft.EntityFrameworkCore.Metadata;
 using RenshyuuNihongoApi.Enums;
 using RenshyuuNihongoApi.Models.Base;
+using RenshyuuNihongoApi.Models.Shared;
+using RenshyuuNihongoApi.Models.MockTest;
 
 namespace RenshyuuNihongoApi.Models;
 
-public class MockTest :  BaseModel
+public class Listening : BaseModel
 {
-    public Guid Id { get; set; }
     public Level Level { get; set; }
-    public DateTime CreatedAt{ get; set; }
-    public DateTime UpdatedAt { get; set; }
-    
+    public Source Source { get; set; }
     public ICollection<Question> Questions { get; set; } = new List<Question>();
+    public ICollection<Media> Medias { get; set; } = new List<Media>();
 }

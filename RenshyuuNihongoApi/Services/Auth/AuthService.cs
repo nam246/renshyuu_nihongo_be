@@ -36,25 +36,22 @@ public class JWTService : IJWTService
         var claims = new[]
         {
             new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
-            new Claim(JwtRegisteredClaimNames.Email, user.Email),
+            new Claim(JwtRegisteredClaimNames.Email, user.Email ?? string.Empty),
             new Claim(ClaimTypes.Role, user.Role.ToString()),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
 
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.SigningKey));
-        var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-
-        SecurityTokenDescriptor tokenDescriptor = new SecurityTokenDescriptor
+        var tokenDescriptor = new SecurityTokenDescriptor
         {
             Subject = new ClaimsIdentity(claims),
+            Issuer = _jwt.Issuer,
+            Audience = _jwt.Audience,
             Expires = DateTime.UtcNow.AddMinutes(_jwt.AccessTokenExpirationMinutes),
-            SigningCredentials = credentials,
+            SigningCredentials = _credentials,
         };
         
         var token = _handler.CreateToken(tokenDescriptor);
-        var jwtToken = _handler.WriteToken(token);
-
-        return jwtToken;
+        return _handler.WriteToken(token);
     }
 
     public string GenerateRefreshToken()
@@ -97,7 +94,7 @@ public class AuthService : IAuthService
                 Id = user.Id,
                 CurrentLevel = user.CurrentLevel,
                 Username = user.Username,
-                Email = user.Email,
+                Email = user.Email ?? string.Empty,
                 Role = user.Role,
                 CreatedAt = user.CreatedAt,
                 UpdatedAt = user.UpdatedAt,

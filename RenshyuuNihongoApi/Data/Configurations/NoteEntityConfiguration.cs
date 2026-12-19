@@ -1,7 +1,7 @@
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using RenshyuuNihongoApi.Models;
+using RenshyuuNihongoApi.Models.Shared;
 using RenshyuuNihongoApi.Data.Configurations;
 
 namespace RenshyuuNihongoApi.Data.Configurations;

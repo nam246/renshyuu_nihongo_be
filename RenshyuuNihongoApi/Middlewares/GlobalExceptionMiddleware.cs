@@ -7,11 +7,16 @@ public class GlobalExceptionMiddleware
 {
     private readonly RequestDelegate _next;
     private readonly ILogger<GlobalExceptionMiddleware> _logger;
+    private readonly IHostEnvironment _env;
 
-    public GlobalExceptionMiddleware(RequestDelegate next, ILogger<GlobalExceptionMiddleware> logger)
+    public GlobalExceptionMiddleware(
+        RequestDelegate next,
+        ILogger<GlobalExceptionMiddleware> logger,
+        IHostEnvironment env)
     {
         _next = next;
         _logger = logger;
+        _env = env;
     }
 
     public async Task InvokeAsync(HttpContext context)
@@ -23,11 +28,14 @@ public class GlobalExceptionMiddleware
         catch (Exception ex)
         {
             _logger.LogError(ex, "An unhandled exception occurred.");
-            await HandleExceptionAsync(context, ex);
+            if (!context.Response.HasStarted)
+            {
+                await HandleExceptionAsync(context, ex, _env.IsDevelopment());
+            }
         }
     }
 
-    private static Task HandleExceptionAsync(HttpContext context, Exception exception)
+    private static Task HandleExceptionAsync(HttpContext context, Exception exception, bool isDevelopment)
     {
         context.Response.ContentType = "application/json";
 
@@ -39,15 +47,14 @@ public class GlobalExceptionMiddleware
             _ => HttpStatusCode.InternalServerError
         };
 
+        var isServerError = statusCode == HttpStatusCode.InternalServerError;
         context.Response.StatusCode = (int)statusCode;
 
         var response = new
         {
             statusCode = context.Response.StatusCode,
-            message = exception.Message,
-            detailed = context.Response.StatusCode == (int)HttpStatusCode.InternalServerError 
-                ? "An internal server error occurred." 
-                : null
+            message = isServerError ? "An internal server error occurred." : exception.Message,
+            detailed = isServerError && isDevelopment ? exception.Message : null
         };
 
         return context.Response.WriteAsync(JsonSerializer.Serialize(response));

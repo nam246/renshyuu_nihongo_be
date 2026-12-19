@@ -33,6 +33,21 @@ namespace RenshyuuNihongoApi.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "listenings",
+                columns: table => new
+                {
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    level = table.Column<int>(type: "integer", nullable: false),
+                    source = table.Column<int>(type: "integer", nullable: false),
+                    created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("pk_listenings", x => x.id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "mock_tests",
                 columns: table => new
                 {
@@ -44,6 +59,21 @@ namespace RenshyuuNihongoApi.Data.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_mock_tests", x => x.id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "readings",
+                columns: table => new
+                {
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    level = table.Column<int>(type: "integer", nullable: false),
+                    source = table.Column<int>(type: "integer", nullable: false),
+                    created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("pk_readings", x => x.id);
                 });
 
             migrationBuilder.CreateTable(
@@ -148,10 +178,10 @@ namespace RenshyuuNihongoApi.Data.Migrations
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
                     section = table.Column<int>(type: "integer", nullable: false),
-                    text = table.Column<string>(type: "text", nullable: false),
-                    answers = table.Column<List<string>>(type: "text[]", nullable: false),
-                    correct_answer = table.Column<string>(type: "text", nullable: false),
+                    question_title = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    listening_id = table.Column<Guid>(type: "uuid", nullable: true),
                     mock_test_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    reading_id = table.Column<Guid>(type: "uuid", nullable: true),
                     created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
@@ -159,11 +189,20 @@ namespace RenshyuuNihongoApi.Data.Migrations
                 {
                     table.PrimaryKey("pk_questions", x => x.id);
                     table.ForeignKey(
+                        name: "fk_questions_listenings_listening_id",
+                        column: x => x.listening_id,
+                        principalTable: "listenings",
+                        principalColumn: "id");
+                    table.ForeignKey(
                         name: "fk_questions_mock_tests_mock_test_id",
                         column: x => x.mock_test_id,
                         principalTable: "mock_tests",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "id");
+                    table.ForeignKey(
+                        name: "fk_questions_readings_reading_id",
+                        column: x => x.reading_id,
+                        principalTable: "readings",
+                        principalColumn: "id");
                 });
 
             migrationBuilder.CreateTable(
@@ -226,30 +265,6 @@ namespace RenshyuuNihongoApi.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "kanji_vocabulary",
-                columns: table => new
-                {
-                    kanjis_id = table.Column<Guid>(type: "uuid", nullable: false),
-                    vocabularies_id = table.Column<Guid>(type: "uuid", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("pk_kanji_vocabulary", x => new { x.kanjis_id, x.vocabularies_id });
-                    table.ForeignKey(
-                        name: "fk_kanji_vocabulary_kanjis_kanjis_id",
-                        column: x => x.kanjis_id,
-                        principalTable: "kanjis",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "fk_kanji_vocabulary_vocabularies_vocabularies_id",
-                        column: x => x.vocabularies_id,
-                        principalTable: "vocabularies",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "notes",
                 columns: table => new
                 {
@@ -279,6 +294,84 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         name: "fk_notes_vocabularies_vocabulary_id",
                         column: x => x.vocabulary_id,
                         principalTable: "vocabularies",
+                        principalColumn: "id");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "reviews",
+                columns: table => new
+                {
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    user_id = table.Column<Guid>(type: "uuid", nullable: false),
+                    vocabulary_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    grammar_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    kanji_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("pk_reviews", x => x.id);
+                    table.CheckConstraint("ck_bookmarked_single_target", "num_nonnulls(vocabulary_id, grammar_id, kanji_id) = 1");
+                    table.ForeignKey(
+                        name: "fk_reviews_grammars_grammar_id",
+                        column: x => x.grammar_id,
+                        principalTable: "grammars",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "fk_reviews_kanjis_kanji_id",
+                        column: x => x.kanji_id,
+                        principalTable: "kanjis",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "fk_reviews_users_user_id",
+                        column: x => x.user_id,
+                        principalTable: "users",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "fk_reviews_vocabularies_vocabulary_id",
+                        column: x => x.vocabulary_id,
+                        principalTable: "vocabularies",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "medias",
+                columns: table => new
+                {
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    url = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
+                    name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
+                    path = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
+                    mime_type = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
+                    size = table.Column<int>(type: "integer", nullable: false),
+                    listening_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    question_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    reading_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("pk_medias", x => x.id);
+                    table.ForeignKey(
+                        name: "fk_medias_listenings_listening_id",
+                        column: x => x.listening_id,
+                        principalTable: "listenings",
+                        principalColumn: "id");
+                    table.ForeignKey(
+                        name: "fk_medias_questions_question_id",
+                        column: x => x.question_id,
+                        principalTable: "questions",
+                        principalColumn: "id");
+                    table.ForeignKey(
+                        name: "fk_medias_readings_reading_id",
+                        column: x => x.reading_id,
+                        principalTable: "readings",
                         principalColumn: "id");
                 });
 
@@ -412,11 +505,6 @@ namespace RenshyuuNihongoApi.Data.Migrations
                     { new Guid("d4e5f6a7-0000-0000-0000-000000000047"), "瞬", new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), new List<string> { "またた(く)" }, new Guid("b2c3d4e5-0000-0000-0000-000000000019"), "N1", "Chớp mắt, thoáng", new List<string> { "シュン" }, "しゅん", 18, new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc) },
                     { new Guid("d4e5f6a7-0000-0000-0000-000000000100"), "日", new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), new List<string> { "ひ", "か" }, new Guid("b2c3d4e5-0000-0000-0000-000000000100"), "N5", "Ngày, mặt trời", new List<string> { "ニチ" }, "ひ", 4, new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc) }
                 });
-
-            migrationBuilder.InsertData(
-                table: "questions",
-                columns: new[] { "id", "answers", "correct_answer", "created_at", "mock_test_id", "section", "text", "updated_at" },
-                values: new object[] { new Guid("f6a7b8c9-0000-0000-0000-000000000100"), new List<string> { "わたし", "あなた", "たべる", "にち" }, "わたし", new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), new Guid("e5f6a7b8-0000-0000-0000-000000000100"), 0, "「私」の読み方は何ですか。", new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc) });
 
             migrationBuilder.InsertData(
                 table: "vocabularies",
@@ -694,11 +782,6 @@ namespace RenshyuuNihongoApi.Data.Migrations
                 column: "pattern");
 
             migrationBuilder.CreateIndex(
-                name: "ix_kanji_vocabulary_vocabularies_id",
-                table: "kanji_vocabulary",
-                column: "vocabularies_id");
-
-            migrationBuilder.CreateIndex(
                 name: "ix_kanjis_lesson_id",
                 table: "kanjis",
                 column: "lesson_id");
@@ -720,6 +803,21 @@ namespace RenshyuuNihongoApi.Data.Migrations
                 column: "source");
 
             migrationBuilder.CreateIndex(
+                name: "ix_medias_listening_id",
+                table: "medias",
+                column: "listening_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_medias_question_id",
+                table: "medias",
+                column: "question_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_medias_reading_id",
+                table: "medias",
+                column: "reading_id");
+
+            migrationBuilder.CreateIndex(
                 name: "ix_notes_grammar_id",
                 table: "notes",
                 column: "grammar_id");
@@ -735,14 +833,57 @@ namespace RenshyuuNihongoApi.Data.Migrations
                 column: "vocabulary_id");
 
             migrationBuilder.CreateIndex(
+                name: "ix_questions_listening_id",
+                table: "questions",
+                column: "listening_id");
+
+            migrationBuilder.CreateIndex(
                 name: "ix_questions_mock_test_id",
                 table: "questions",
                 column: "mock_test_id");
 
             migrationBuilder.CreateIndex(
+                name: "ix_questions_reading_id",
+                table: "questions",
+                column: "reading_id");
+
+            migrationBuilder.CreateIndex(
                 name: "ix_refresh_tokens_user_id1",
                 table: "refresh_tokens",
                 column: "user_id1");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_reviews_grammar_id",
+                table: "reviews",
+                column: "grammar_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_reviews_kanji_id",
+                table: "reviews",
+                column: "kanji_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_reviews_user_id_grammar_id",
+                table: "reviews",
+                columns: new[] { "user_id", "grammar_id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "ix_reviews_user_id_kanji_id",
+                table: "reviews",
+                columns: new[] { "user_id", "kanji_id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "ix_reviews_user_id_vocabulary_id",
+                table: "reviews",
+                columns: new[] { "user_id", "vocabulary_id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "ix_reviews_vocabulary_id",
+                table: "reviews",
+                column: "vocabulary_id");
 
             migrationBuilder.CreateIndex(
                 name: "ix_users_email",
@@ -769,16 +910,19 @@ namespace RenshyuuNihongoApi.Data.Migrations
                 name: "examples");
 
             migrationBuilder.DropTable(
-                name: "kanji_vocabulary");
+                name: "medias");
 
             migrationBuilder.DropTable(
                 name: "notes");
 
             migrationBuilder.DropTable(
-                name: "questions");
+                name: "refresh_tokens");
 
             migrationBuilder.DropTable(
-                name: "refresh_tokens");
+                name: "reviews");
+
+            migrationBuilder.DropTable(
+                name: "questions");
 
             migrationBuilder.DropTable(
                 name: "grammars");
@@ -787,13 +931,19 @@ namespace RenshyuuNihongoApi.Data.Migrations
                 name: "kanjis");
 
             migrationBuilder.DropTable(
+                name: "users");
+
+            migrationBuilder.DropTable(
                 name: "vocabularies");
+
+            migrationBuilder.DropTable(
+                name: "listenings");
 
             migrationBuilder.DropTable(
                 name: "mock_tests");
 
             migrationBuilder.DropTable(
-                name: "users");
+                name: "readings");
 
             migrationBuilder.DropTable(
                 name: "lessons");

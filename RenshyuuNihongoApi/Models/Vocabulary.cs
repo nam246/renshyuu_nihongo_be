@@ -1,6 +1,6 @@
-using System.ComponentModel.DataAnnotations;
 using RenshyuuNihongoApi.Enums;
 using RenshyuuNihongoApi.Models.Base;
+using RenshyuuNihongoApi.Models.Shared;
 
 namespace RenshyuuNihongoApi.Models;
 
@@ -20,5 +20,5 @@ public class Vocabulary : BaseModel
     public Lesson? Lesson { get; set; }
     public ICollection<Example> Examples { get; set; } = new List<Example>();
     public ICollection<Note> Notes { get; set; } = new List<Note>();
-    public ICollection<Kanji> Kanjis { get; set; } = new List<Kanji>();
+    public ICollection<Review> Bookmarks { get; set; } = new List<Review>();
 }

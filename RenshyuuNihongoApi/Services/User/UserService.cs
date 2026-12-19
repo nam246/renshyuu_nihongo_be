@@ -51,7 +51,7 @@ public class UserService : IUserService
 
     public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {
-        var rowsAffected = await _context.Vocabularies
+        var rowsAffected = await _context.Users
             .Where(v => v.Id == id)
             .ExecuteDeleteAsync(cancellationToken);
         return rowsAffected > 0;

@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text.Json.Serialization;
+using Scalar.AspNetCore;
+
 using RenshyuuNihongoApi.Data;
 using RenshyuuNihongoApi.Middlewares;
 using RenshyuuNihongoApi.Services.Auth;
@@ -11,19 +13,19 @@ using RenshyuuNihongoApi.Services.Vocabulary;
 using RenshyuuNihongoApi.Services.Grammar;
 using RenshyuuNihongoApi.Services.Lesson;
 using RenshyuuNihongoApi.Services.Kanji;
+using RenshyuuNihongoApi.Services.Review;
+using RenshyuuNihongoApi.Services.MockTest;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-// builder.Services.AddOpenApi();
+builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddControllers()
     .AddJsonOptions(o =>
         o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter())); // Serialize Enum thành chuỗi thay vì là 1 2 3 4.
-
-// builder.Services.AddEndpointsApiExplorer();
 
 // Database Context
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -31,7 +33,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention());
 
 // Dependency Injection Registrations
-builder.Services.Configure<JWTSettings>(builder.Configuration.GetSection("Jwt"));
+builder.Services.Configure<JWTSettings>(builder.Configuration.GetSection("JWT"));
 builder.Services.AddScoped<IJWTService, JWTService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
@@ -39,22 +41,27 @@ builder.Services.AddScoped<ILessonService, LessonService>();
 builder.Services.AddScoped<IVocabularyService, VocabularyService>();
 builder.Services.AddScoped<IGrammarService, GrammarService>();
 builder.Services.AddScoped<IKanjiService, KanjiService>();
+builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<IMockTestService, MockTestService>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
 {
-    var signingKey = builder.Configuration.GetSection("JWT")["SigningKey"];
-    var issuer = builder.Configuration.GetSection("JWT")["Issuer"];
-    var audience = builder.Configuration.GetSection("JWT")["Audience"];
-    var sercurityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signingKey!));
+    var jwtSection = builder.Configuration.GetSection("Jwt");
+    var signingKey = jwtSection["SigningKey"]
+        ?? throw new InvalidOperationException("Jwt:SigningKey is not configured.");
+    var issuer = jwtSection["Issuer"];
+    var audience = jwtSection["Audience"];
+    var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signingKey));
 
     options.TokenValidationParameters = new TokenValidationParameters
     {
         ValidateIssuer = true,
         ValidateAudience = true,
+        ValidateLifetime = true,
         ValidateIssuerSigningKey = true,
         ValidIssuer = issuer,
         ValidAudience = audience,
-        IssuerSigningKey = sercurityKey,
+        IssuerSigningKey = securityKey,
     };
 });
 
@@ -74,12 +81,6 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 app.UseCors("AllowSpecific"); // đặt TRƯỚC UseAuthorization()
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
 
 app.UseHttpsRedirection();
 
@@ -103,12 +104,13 @@ app.MapGet("/", () =>
     .WithName("GetWeatherForecast");
 
 // Global Exception Middleware
-// app.UseMiddleware<GlobalExceptionMiddleware>();
+app.UseMiddleware<GlobalExceptionMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 app.UseHttpsRedirection();

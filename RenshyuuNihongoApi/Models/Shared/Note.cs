@@ -1,6 +1,6 @@
 using RenshyuuNihongoApi.Models.Base;
 
-namespace RenshyuuNihongoApi.Models;
+namespace RenshyuuNihongoApi.Models.Shared;
 
 public class Note : BaseModel
 {

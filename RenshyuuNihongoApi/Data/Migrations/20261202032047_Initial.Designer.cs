@@ -13,7 +13,7 @@ using RenshyuuNihongoApi.Data;
 namespace RenshyuuNihongoApi.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261128062654_Initial")]
+    [Migration("20261202032047_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -25,25 +25,6 @@ namespace RenshyuuNihongoApi.Data.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
-
-            modelBuilder.Entity("KanjiVocabulary", b =>
-                {
-                    b.Property<Guid>("KanjisId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("kanjis_id");
-
-                    b.Property<Guid>("VocabulariesId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("vocabularies_id");
-
-                    b.HasKey("KanjisId", "VocabulariesId")
-                        .HasName("pk_kanji_vocabulary");
-
-                    b.HasIndex("VocabulariesId")
-                        .HasDatabaseName("ix_kanji_vocabulary_vocabularies_id");
-
-                    b.ToTable("kanji_vocabulary", (string)null);
-                });
 
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Example", b =>
                 {
@@ -1662,6 +1643,105 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.Listening", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer")
+                        .HasColumnName("level");
+
+                    b.Property<int>("Source")
+                        .HasColumnType("integer")
+                        .HasColumnName("source");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_listenings");
+
+                    b.ToTable("listenings", (string)null);
+                });
+
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.Media", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("ListeningId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("listening_id");
+
+                    b.Property<string>("MimeType")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("mime_type");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Path")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("path");
+
+                    b.Property<Guid?>("QuestionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("question_id");
+
+                    b.Property<Guid?>("ReadingId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("reading_id");
+
+                    b.Property<int>("Size")
+                        .HasColumnType("integer")
+                        .HasColumnName("size");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("url");
+
+                    b.HasKey("Id")
+                        .HasName("pk_medias");
+
+                    b.HasIndex("ListeningId")
+                        .HasDatabaseName("ix_medias_listening_id");
+
+                    b.HasIndex("QuestionId")
+                        .HasDatabaseName("ix_medias_question_id");
+
+                    b.HasIndex("ReadingId")
+                        .HasDatabaseName("ix_medias_reading_id");
+
+                    b.ToTable("medias", (string)null);
+                });
+
             modelBuilder.Entity("RenshyuuNihongoApi.Models.MockTest", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2209,32 +2289,31 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
-                    b.PrimitiveCollection<List<string>>("Answers")
-                        .IsRequired()
-                        .HasColumnType("text[]")
-                        .HasColumnName("answers");
-
-                    b.Property<string>("CorrectAnswer")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("correct_answer");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
+
+                    b.Property<Guid?>("ListeningId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("listening_id");
 
                     b.Property<Guid?>("MockTestId")
                         .HasColumnType("uuid")
                         .HasColumnName("mock_test_id");
 
+                    b.Property<string>("QuestionTitle")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("question_title");
+
+                    b.Property<Guid?>("ReadingId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("reading_id");
+
                     b.Property<int>("Section")
                         .HasColumnType("integer")
                         .HasColumnName("section");
-
-                    b.Property<string>("Text")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("text");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
@@ -2243,23 +2322,45 @@ namespace RenshyuuNihongoApi.Data.Migrations
                     b.HasKey("Id")
                         .HasName("pk_questions");
 
+                    b.HasIndex("ListeningId")
+                        .HasDatabaseName("ix_questions_listening_id");
+
                     b.HasIndex("MockTestId")
                         .HasDatabaseName("ix_questions_mock_test_id");
 
-                    b.ToTable("questions", (string)null);
+                    b.HasIndex("ReadingId")
+                        .HasDatabaseName("ix_questions_reading_id");
 
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("f6a7b8c9-0000-0000-0000-000000000100"),
-                            Answers = new List<string> { "わたし", "あなた", "たべる", "にち" },
-                            CorrectAnswer = "わたし",
-                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            MockTestId = new Guid("e5f6a7b8-0000-0000-0000-000000000100"),
-                            Section = 0,
-                            Text = "「私」の読み方は何ですか。",
-                            UpdatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
-                        });
+                    b.ToTable("questions", (string)null);
+                });
+
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.Reading", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer")
+                        .HasColumnName("level");
+
+                    b.Property<int>("Source")
+                        .HasColumnType("integer")
+                        .HasColumnName("source");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_readings");
+
+                    b.ToTable("readings", (string)null);
                 });
 
             modelBuilder.Entity("RenshyuuNihongoApi.Models.RefreshToken", b =>
@@ -2306,6 +2407,67 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         .HasDatabaseName("ix_refresh_tokens_user_id1");
 
                     b.ToTable("refresh_tokens", (string)null);
+                });
+
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.Review", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("GrammarId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("grammar_id");
+
+                    b.Property<Guid?>("KanjiId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("kanji_id");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid?>("VocabularyId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("vocabulary_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_reviews");
+
+                    b.HasIndex("GrammarId")
+                        .HasDatabaseName("ix_reviews_grammar_id");
+
+                    b.HasIndex("KanjiId")
+                        .HasDatabaseName("ix_reviews_kanji_id");
+
+                    b.HasIndex("VocabularyId")
+                        .HasDatabaseName("ix_reviews_vocabulary_id");
+
+                    b.HasIndex("UserId", "GrammarId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_reviews_user_id_grammar_id");
+
+                    b.HasIndex("UserId", "KanjiId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_reviews_user_id_kanji_id");
+
+                    b.HasIndex("UserId", "VocabularyId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_reviews_user_id_vocabulary_id");
+
+                    b.ToTable("reviews", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_bookmarked_single_target", "num_nonnulls(vocabulary_id, grammar_id, kanji_id) = 1");
+                        });
                 });
 
             modelBuilder.Entity("RenshyuuNihongoApi.Models.User", b =>
@@ -3051,23 +3213,6 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("KanjiVocabulary", b =>
-                {
-                    b.HasOne("RenshyuuNihongoApi.Models.Kanji", null)
-                        .WithMany()
-                        .HasForeignKey("KanjisId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_kanji_vocabulary_kanjis_kanjis_id");
-
-                    b.HasOne("RenshyuuNihongoApi.Models.Vocabulary", null)
-                        .WithMany()
-                        .HasForeignKey("VocabulariesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_kanji_vocabulary_vocabularies_vocabularies_id");
-                });
-
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Example", b =>
                 {
                     b.HasOne("RenshyuuNihongoApi.Models.Grammar", "Grammar")
@@ -3119,6 +3264,24 @@ namespace RenshyuuNihongoApi.Data.Migrations
                     b.Navigation("Lesson");
                 });
 
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.Media", b =>
+                {
+                    b.HasOne("RenshyuuNihongoApi.Models.Listening", null)
+                        .WithMany("Medias")
+                        .HasForeignKey("ListeningId")
+                        .HasConstraintName("fk_medias_listenings_listening_id");
+
+                    b.HasOne("RenshyuuNihongoApi.Models.Question", null)
+                        .WithMany("Medias")
+                        .HasForeignKey("QuestionId")
+                        .HasConstraintName("fk_medias_questions_question_id");
+
+                    b.HasOne("RenshyuuNihongoApi.Models.Reading", null)
+                        .WithMany("Medias")
+                        .HasForeignKey("ReadingId")
+                        .HasConstraintName("fk_medias_readings_reading_id");
+                });
+
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Note", b =>
                 {
                     b.HasOne("RenshyuuNihongoApi.Models.Grammar", "Grammar")
@@ -3148,13 +3311,20 @@ namespace RenshyuuNihongoApi.Data.Migrations
 
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Question", b =>
                 {
-                    b.HasOne("RenshyuuNihongoApi.Models.MockTest", "MockTest")
+                    b.HasOne("RenshyuuNihongoApi.Models.Listening", null)
+                        .WithMany("Questions")
+                        .HasForeignKey("ListeningId")
+                        .HasConstraintName("fk_questions_listenings_listening_id");
+
+                    b.HasOne("RenshyuuNihongoApi.Models.MockTest", null)
                         .WithMany("Questions")
                         .HasForeignKey("MockTestId")
-                        .OnDelete(DeleteBehavior.Cascade)
                         .HasConstraintName("fk_questions_mock_tests_mock_test_id");
 
-                    b.Navigation("MockTest");
+                    b.HasOne("RenshyuuNihongoApi.Models.Reading", null)
+                        .WithMany("Questions")
+                        .HasForeignKey("ReadingId")
+                        .HasConstraintName("fk_questions_readings_reading_id");
                 });
 
             modelBuilder.Entity("RenshyuuNihongoApi.Models.RefreshToken", b =>
@@ -3167,6 +3337,42 @@ namespace RenshyuuNihongoApi.Data.Migrations
                         .HasConstraintName("fk_refresh_tokens_users_user_id1");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.Review", b =>
+                {
+                    b.HasOne("RenshyuuNihongoApi.Models.Grammar", "Grammar")
+                        .WithMany("Bookmarks")
+                        .HasForeignKey("GrammarId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("fk_reviews_grammars_grammar_id");
+
+                    b.HasOne("RenshyuuNihongoApi.Models.Kanji", "Kanji")
+                        .WithMany("Bookmarks")
+                        .HasForeignKey("KanjiId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("fk_reviews_kanjis_kanji_id");
+
+                    b.HasOne("RenshyuuNihongoApi.Models.User", "User")
+                        .WithMany("Bookmarks")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_reviews_users_user_id");
+
+                    b.HasOne("RenshyuuNihongoApi.Models.Vocabulary", "Vocabulary")
+                        .WithMany("Bookmarks")
+                        .HasForeignKey("VocabularyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("fk_reviews_vocabularies_vocabulary_id");
+
+                    b.Navigation("Grammar");
+
+                    b.Navigation("Kanji");
+
+                    b.Navigation("User");
+
+                    b.Navigation("Vocabulary");
                 });
 
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Vocabulary", b =>
@@ -3182,6 +3388,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
 
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Grammar", b =>
                 {
+                    b.Navigation("Bookmarks");
+
                     b.Navigation("Examples");
 
                     b.Navigation("Notes");
@@ -3189,6 +3397,8 @@ namespace RenshyuuNihongoApi.Data.Migrations
 
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Kanji", b =>
                 {
+                    b.Navigation("Bookmarks");
+
                     b.Navigation("Examples");
 
                     b.Navigation("Notes");
@@ -3203,13 +3413,39 @@ namespace RenshyuuNihongoApi.Data.Migrations
                     b.Navigation("Vocabularies");
                 });
 
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.Listening", b =>
+                {
+                    b.Navigation("Medias");
+
+                    b.Navigation("Questions");
+                });
+
             modelBuilder.Entity("RenshyuuNihongoApi.Models.MockTest", b =>
                 {
                     b.Navigation("Questions");
                 });
 
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.Question", b =>
+                {
+                    b.Navigation("Medias");
+                });
+
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.Reading", b =>
+                {
+                    b.Navigation("Medias");
+
+                    b.Navigation("Questions");
+                });
+
+            modelBuilder.Entity("RenshyuuNihongoApi.Models.User", b =>
+                {
+                    b.Navigation("Bookmarks");
+                });
+
             modelBuilder.Entity("RenshyuuNihongoApi.Models.Vocabulary", b =>
                 {
+                    b.Navigation("Bookmarks");
+
                     b.Navigation("Examples");
 
                     b.Navigation("Notes");

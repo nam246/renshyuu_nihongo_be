@@ -1,6 +1,6 @@
-using System.ComponentModel.DataAnnotations;
 using RenshyuuNihongoApi.Enums;
 using RenshyuuNihongoApi.Models.Base;
+using RenshyuuNihongoApi.Models.Shared;
 
 namespace RenshyuuNihongoApi.Models;
 public class Kanji : BaseModel
@@ -18,6 +18,5 @@ public class Kanji : BaseModel
     
     public ICollection<Note> Notes { get; set; } = new List<Note>();
     public ICollection<Example> Examples { get; set; } = new List<Example>();
-    // public ICollection<VocabularyKanji> VocabularyKanjis { get; set; } = new List<VocabularyKanji>();
-    public ICollection<Vocabulary> Vocabularies { get; set; } = new List<Vocabulary>();
+    public ICollection<Review> Bookmarks { get; set; } = new List<Review>();
 }

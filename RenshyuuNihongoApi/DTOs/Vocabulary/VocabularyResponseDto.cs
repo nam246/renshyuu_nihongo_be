@@ -1,5 +1,4 @@
 using RenshyuuNihongoApi.Enums;
-using RenshyuuNihongoApi.Models.Owned;
 
 namespace RenshyuuNihongoApi.DTOs;
 

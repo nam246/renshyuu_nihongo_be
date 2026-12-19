@@ -1,5 +1,6 @@
 using RenshyuuNihongoApi.Enums;
 using RenshyuuNihongoApi.Models;
+using RenshyuuNihongoApi.Models.Shared;
 
 namespace RenshyuuNihongoApi.DTOs;
 

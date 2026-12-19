@@ -91,31 +91,33 @@ public class LessonService : ILessonService
 
         return new LessonResponseDto
         {
+            Id = newLesson.Id,
+            Title =  newLesson.Title,
             LessonNumber = newLesson.LessonNumber,
+            Level = newLesson.Level,
+            Source = newLesson.Source,
         };
     }
 
-    public async Task<LessonUpdateDto> UpdateAsync(LessonUpdateDto lessonUpdateDto, Guid id,
+    public async Task<LessonResponseDto> UpdateAsync(LessonUpdateDto lessonUpdateDto, Guid id,
         CancellationToken cancellationToken)
     {
         var lesson = await _context.Lessons
-            .AsNoTracking()
-            .Where(v => v.Id == id)
-            .FirstOrDefaultAsync(cancellationToken);
+                         .FindAsync([id], cancellationToken)
+                     ?? throw new KeyNotFoundException($"Lesson with id {id} not found");
 
-        if (lesson == null)
-        {
-            throw new KeyNotFoundException($"Vocabulary with Id {id} not found");
-        }
-        var newTitle = lessonUpdateDto.Title;
-        var newLevel = lessonUpdateDto.Level;
-        var newSource = lessonUpdateDto.Source;
+        lesson.Title = lessonUpdateDto.Title;
+        lesson.Level = lessonUpdateDto.Level;
+        lesson.Source = lessonUpdateDto.Source;
+        
+        await _context.SaveChangesAsync(cancellationToken);
 
-        return new LessonUpdateDto
+        return new LessonResponseDto
         {
-            Title = newTitle,
-            Level = newLevel,
-            Source = newSource,
+            Id = lesson.Id,
+            Title = lesson.Title,
+            Level = lesson.Level,
+            Source = lesson.Source,
         };
     }
 
@@ -127,10 +129,10 @@ public class LessonService : ILessonService
             .FirstOrDefaultAsync(cancellationToken);
         if (lesson == null)
         {
-            throw new KeyNotFoundException($"Vocabulary with Id {id} not found");
+            throw new KeyNotFoundException($"Lesson with Id {id} not found");
         }
-        
-        await _context.Lessons.AsNoTracking().ExecuteDeleteAsync(cancellationToken);
+
+        await _context.Lessons.Where(v => v.Id == id).ExecuteDeleteAsync(cancellationToken);
         return true;
     }
 }

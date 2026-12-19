@@ -1,4 +1,3 @@
-using System.Data;
 using RenshyuuNihongoApi.Models;
 using RenshyuuNihongoApi.Enums;
 
@@ -8,7 +7,7 @@ public class LessonResponseDto
 {
     public Guid Id { get; set; }
     public int LessonNumber { get; set; }
-    public string Title { get; set; }
+    public string Title { get; set; } = string.Empty;
     public Level Level { get; set; }
     public Source Source { get; set; }
     public ICollection<Vocabulary> Vocabularies { get; set; } = new List<Vocabulary>();

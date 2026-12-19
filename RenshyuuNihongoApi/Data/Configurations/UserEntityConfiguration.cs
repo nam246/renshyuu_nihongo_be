@@ -35,6 +35,7 @@ public class UserEntityConfiguration : IEntityTypeConfiguration<User>
             .HasConversion<string>()
             .HasSentinel(Level.N5);
 
+        builder.HasMany(u => u.Bookmarks);
 
         builder.HasData(new User
         {
